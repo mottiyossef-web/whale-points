@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale Points — שאלות משקיעים</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080D1A;
+  --navy2: #0f1a2e;
+  --gold: #C9A84C;
+  --gold-light: #e0be6a;
+  --accent: #00D4FF;
+  --green: #00E5A0;
+  --red: #ff4f4f;
+  --yellow: #f5c842;
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --border: #e8e0d0;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:14px; line-height:1.7; }
+
+.topbar { background:var(--navy); padding:18px 60px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(201,168,76,0.2); }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-whale { width:44px; height:44px; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.35); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.logo-text-top { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--gold); letter-spacing:1.5px; display:block; }
+.logo-text-sub { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:4px; color:rgba(255,255,255,0.35); display:block; }
+.topbar-meta { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.3); }
+
+.hero { background:linear-gradient(135deg,var(--navy) 0%,#0d1f40 60%,#0a2a3a 100%); padding:60px 60px 50px; position:relative; overflow:hidden; }
+.hero::after { content:'🐋'; position:absolute; left:-20px; bottom:-30px; font-size:180px; opacity:0.04; pointer-events:none; }
+.hero-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--accent); text-transform:uppercase; margin-bottom:12px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:38px; font-weight:900; color:#f0ead8; line-height:1.2; margin-bottom:12px; }
+.hero h1 span { color:var(--gold); }
+.hero-desc { font-size:14px; color:rgba(255,255,255,0.55); max-width:600px; margin-bottom:32px; }
+.legend { display:flex; gap:24px; flex-wrap:wrap; }
+.legend-item { display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(255,255,255,0.6); }
+.dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.dot.green { background:var(--green); }
+.dot.yellow { background:var(--yellow); }
+.dot.red { background:var(--red); }
+
+.summary { display:flex; background:white; border-bottom:2px solid var(--border); }
+.sum-item { flex:1; padding:20px 28px; text-align:center; border-left:1px solid var(--border); }
+.sum-item:first-child { border-left:none; }
+.sum-val { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; display:block; }
+.sum-val.green { color:#16a34a; }
+.sum-val.yellow { color:#b45309; }
+.sum-val.red { color:#dc2626; }
+.sum-lbl { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+
+.main { max-width:960px; margin:0 auto; padding:48px 40px; }
+
+.sec-header { display:flex; align-items:center; gap:14px; margin:40px 0 20px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+.sec-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.sec-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--navy); }
+
+.q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:16px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.05); border-right:4px solid transparent; }
+.q-card.green { border-right-color:var(--green); }
+.q-card.yellow { border-right-color:var(--yellow); }
+.q-card.red { border-right-color:var(--red); }
+.q-header { display:flex; align-items:flex-start; gap:14px; padding:18px 20px 14px; }
+.q-num { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; color:var(--muted); flex-shrink:0; padding-top:2px; min-width:28px; }
+.q-text { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--navy); flex:1; line-height:1.4; }
+.q-badge { flex-shrink:0; padding:3px 10px; border-radius:20px; font-size:10px; font-family:'Space Mono',monospace; font-weight:700; letter-spacing:1px; }
+.q-badge.green { background:#dcfce7; color:#15803d; }
+.q-badge.yellow { background:#fef9c3; color:#92400e; }
+.q-badge.red { background:#fee2e2; color:#991b1b; }
+.q-body { padding:0 20px 18px 62px; }
+.q-answer { font-size:13px; color:var(--text); line-height:1.75; margin-bottom:10px; }
+.q-action { display:flex; align-items:flex-start; gap:8px; background:#f8f5ee; border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:12px; color:var(--muted); }
+.q-action-icon { font-size:14px; flex-shrink:0; }
+.q-action strong { color:var(--navy); display:block; margin-bottom:2px; }
+
+.action-plan { background:linear-gradient(135deg,var(--navy),#0d1f40); border-radius:16px; padding:36px 40px; margin-top:48px; color:white; }
+.action-plan h2 { font-family:'Playfair Display',serif; font-size:24px; font-weight:900; color:var(--gold); margin-bottom:6px; }
+.action-plan p { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:24px; }
+.action-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.action-item { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; }
+.action-n { font-family:'Space Mono',monospace; font-size:12px; color:var(--gold); font-weight:700; flex-shrink:0; }
+.action-txt { font-size:12px; color:rgba(255,255,255,0.75); line-height:1.5; }
+.action-txt strong { color:white; display:block; margin-bottom:2px; font-size:13px; }
+
+.footer { background:var(--navy); color:rgba(255,255,255,0.3); text-align:center; padding:24px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; margin-top:60px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-whale">🐋</div>
+    <div>
+      <span class="logo-text-top">WHALE POINTS</span>
+      <span class="logo-text-sub">GLOBAL LTD</span>
+    </div>
+  </div>
+  <div class="topbar-meta">CONFIDENTIAL  ·  INVESTOR RELATIONS  ·  APRIL 2026</div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">Investor Readiness Report</div>
+  <h1>20 השאלות שכל משקיע<br>ישאל — <span>והתשובות שלנו</span></h1>
+  <div class="hero-desc">לפני שפונים למשקיע הראשון — חייבים לדעת לענות על כל שאלה בביטחון. הדוח מפרט את המצב הנוכחי לכל שאלה ומה צריך לעשות.</div>
+  <div class="legend">
+    <div class="legend-item"><div class="dot green"></div> יש תשובה חזקה — מוכן</div>
+    <div class="legend-item"><div class="dot yellow"></div> תשובה חלקית — צריך לחזק</div>
+    <div class="legend-item"><div class="dot red"></div> פער קריטי — לטפל לפני משקיע</div>
+  </div>
+</div>
+
+<div class="summary">
+  <div class="sum-item"><span class="sum-val green">8</span><span class="sum-lbl">מוכן ✓</span></div>
+  <div class="sum-item"><span class="sum-val yellow">5</span><span class="sum-lbl">לחזק ⚠</span></div>
+  <div class="sum-item"><span class="sum-val red">7</span><span class="sum-lbl">פערים קריטיים 🔴</span></div>
+  <div class="sum-item"><span class="sum-val" style="color:var(--navy)">20</span><span class="sum-lbl">שאלות סה"כ</span></div>
+</div>
+
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-dot" style="background:var(--green);"></div>
+    <div class="sec-title">✅ שאלות שיש לנו תשובה חזקה — מוכנים</div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">01</div><div class="q-text">מה הפרויקט ולמה עכשיו?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">Whale Points Global Ltd בונה רשת גלובלית של קהילות נופש ויוקרה לקהילת הקריפטו — עם בעלות דרך NFT, DAO מלא, ופרטיות מוחלטת. Phase 1: 10.14 אקר Oceanfront ב-Governor's Harbour, Eleuthera. בדיוק כשפרויקט J Resort של $650M נכנס לאותו אזור — הטיימינג מושלם.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">02</div><div class="q-text">מה הרקע שלכם — למה אתם האנשים הנכונים?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">הצוות משלב יזמות עסקית של יותר מעשור, ניסיון עמוק בקריפטו ו-Web3, ושותף עם רקע מוכח בפיתוח נדל"ן בבהאמס — מכיר את הרגולציה, הקרקע, והאנשים המקומיים. שילוב שכמעט אין בשוק.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">03</div><div class="q-text">מה הרגולציה בבהאמס — האם זה חוקי ובטוח?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">הבהאמס מציע מסגרת רגולטורית ידידותית לקריפטו ונדל"ן. DARE Act 2024 מאפשר פרויקטי Web3 וטוקניזציה על קרקע. אין מס רווחי הון, אין מס הכנסה. זרים רשאים לרכוש נדל"ן ללא הגבלה (מעל 2 אקר — BIA permit בלבד). חברת האם מאוגדת ב-Dubai DIFC — סביבה רגולטורית מובילה בעולם.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">04</div><div class="q-text">מה המבנה המשפטי — איך ההשקעה שלי מוגנת?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">מבנה דו-שכבתי: Whale Points Global Ltd (Dubai DIFC) מחזיקה בטוקנומיקס ומערכת ה-NFT. Whale Points Bahamas Ltd (DARE Act 2024) היא החברה התפעולית המקומית — רוכשת ומפתחת את הקרקע. ההשקעה מגובה בנכס פיזי אמיתי ורשום.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">05</div><div class="q-text">מה מבנה הרווחים — איך אני מרוויח כסף?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">3 מנועי הכנסה: (1) מכירת הוילות — ROI 90% על Base Case לאורך 3 שנים. (2) שכירות שוטפת — $841K לשנה על 10 וילות שנשמרות. (3) $WHALE Token appreciation + הכנסות פלטפורמה. משקיעי Seed מקבלים קדימות לרכישת וילות לפני ה-IDO ו-$WHALE בבונוס 30%.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">06</div><div class="q-text">מה ה-Exit Strategy שלי — מתי ואיך אני יוצא?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">3 מסלולי יציאה: (1) מכירת הוילה בשוק דרך Whale Market — ליקווידיטי NFT מובנה. (2) מכירת $WHALE בבורסה אחרי IDO — ליקווידיטי מיידי. (3) Exit מלא בסגירת הפרויקט בשנה 3 עם תשואה מלאה.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">07</div><div class="q-text">מה ה-Timeline — מתי אני רואה כסף בחזרה?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">שנה 0 (2026): רכישת קרקע + תשתיות + התחלת בנייה. שנה 1 (2027): מכירת 10 וילות ראשונות + IDO $WHALE — תחילת תשואה. שנה 2 (2028): מכירת 12 וילות + שכירות. שנה 3 (2029): סיום + ROI מלא 90%. משקיעי Seed מתחילים לראות תשואה בחודש 14–18.</div>
+    </div>
+  </div>
+
+  <div class="q-card green">
+    <div class="q-header"><div class="q-num">08</div><div class="q-text">למה לשלב קריפטו עם נדל"ן — לא מסובך מדי?</div><div class="q-badge green">מוכן</div></div>
+    <div class="q-body">
+      <div class="q-answer">הנדל"ן הוא הבסיס — ורווחי גם בלי הטוקן. הקריפטו מושך קהל ספציפי עם $3T+ בנכסים שאין לו מקום מהביים. ה-NFT מאפשר ליקווידיטי, ה-DAO מאפשר שקיפות וממשל — שניהם מוסיפים ערך על הנדל"ן, לא מסכנים אותו.</div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-dot" style="background:var(--yellow);"></div>
+    <div class="sec-title">⚠️ שאלות שיש לנו תשובה חלקית — צריך לחזק</div>
+  </div>
+
+  <div class="q-card yellow">
+    <div class="q-header"><div class="q-num">09</div><div class="q-text">מה קרה ל-FTX בבהאמס — ולמה הפרויקט שלכם שונה?</div><div class="q-badge yellow">לחזק</div></div>
+    <div class="q-body">
+      <div class="q-answer">FTX היתה בורסת קריפטו ריכוזית שבנתה טירת חולות על הון בדוי. Whale Points הוא ההפך: נכס פיזי של 10 אקר שאפשר לגעת בו, רגולציה מלאה תחת DARE Act, ומבנה DAO שקוף לחלוטין.</div>
+      <div class="q-action"><div class="q-action-icon">🔧</div><div><strong>לחזק:</strong> להכין השוואה מפורטת FTX vs Whale Points — להדגיש ש-100% מהכסף מגובה בנכס פיזי רשום. לשקול Escrow חיצוני לכספי Seed.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card yellow">
+    <div class="q-header"><div class="q-num">10</div><div class="q-text">מה אחוז האחזקה שלי — מה ה-Cap Table?</div><div class="q-badge yellow">לחזק</div></div>
+    <div class="q-body">
+      <div class="q-answer">כרגע יש מבנה כללי: משקיעי Seed מקבלים פרו-ראטה על $3M = ~3.3% לכל $100K. אבל אין Cap Table מסודר עם Tiered Structure.</div>
+      <div class="q-action"><div class="q-action-icon">🔧</div><div><strong>לחזק:</strong> לבנות Cap Table מסודר + Investor Term Sheet עם tier לפי גודל השקעה ($100K / $250K / $500K+). לכלול Board seat לגדולים.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card yellow">
+    <div class="q-header"><div class="q-num">11</div><div class="q-text">מה קורה אם $WHALE קורס — האם אבד כספי?</div><div class="q-badge yellow">לחזק</div></div>
+    <div class="q-body">
+      <div class="q-answer">הנדל"ן עצמאי מהטוקן — הוילות שוות $850K–$1.2M ללא קשר למחיר $WHALE. אבל אין עדיין מנגנון כתוב שמבטיח זאת חוזית.</div>
+      <div class="q-action"><div class="q-action-icon">🔧</div><div><strong>לחזק:</strong> לכתוב במפורש בחוזה ש-$WHALE הוא bonus בלבד, וה-ROI הבסיסי מבוסס על מכירות נדל"ן בלבד. Escrow נפרד לכספי בנייה.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card yellow">
+    <div class="q-header"><div class="q-num">12</div><div class="q-text">מה תוכנית הביטחונות — מה מגבה את ההשקעה שלי?</div><div class="q-badge yellow">לחזק</div></div>
+    <div class="q-body">
+      <div class="q-answer">הביטחון הריאלי הוא הקרקע עצמה — נכס פיזי בשווי $1.35M+ שרק עולה בערכו עם J Resort. אבל אין עדיין Soft Cap mechanism מוגדר.</div>
+      <div class="q-action"><div class="q-action-icon">🔧</div><div><strong>לחזק:</strong> להגדיר Soft Cap של $2M — אם לא מגיעים, הכסף חוזר למשקיעים. Escrow אצל עו"ד עד רכישת הקרקע. Title insurance על הנכס.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card yellow">
+    <div class="q-header"><div class="q-num">13</div><div class="q-text">מה המינימום להשקעה ומה אני מקבל בדיוק בתמורה?</div><div class="q-badge yellow">לחזק</div></div>
+    <div class="q-body">
+      <div class="q-answer">יש כיוון ($100K מינימום, פרו-ראטה + $WHALE בונוס) אבל אין Term Sheet סגור עם כל התנאים בכתב.</div>
+      <div class="q-action"><div class="q-action-icon">🔧</div><div><strong>לחזק:</strong> לכתוב Investor Term Sheet מלא: מינימום, מקסימום, ROI, מועד החזר, זכויות הצבעה, $WHALE allocation, קדימות לוילה.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-dot" style="background:var(--red);"></div>
+    <div class="sec-title">🔴 פערים קריטיים — לטפל לפני המשקיע הראשון</div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">14</div><div class="q-text">יש לכם Track Record בפיתוח נדל"ן — מה בניתם עד היום?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">השותף מביא ניסיון בנדל"ן בבהאמס, אבל אין עדיין Portfolio מסודר ומוצג שניתן להראות למשקיע.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> לבנות Portfolio deck של השותף עם פרויקטים קודמים — תמונות, מספרים, תאריכים. אם אין הרבה — לשים דגש על הניסיון המקומי בבהאמס, קשרים, היכרות עם קבלנים ועורכי דין.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">15</div><div class="q-text">יש לכם כבר קרקע ביד — או שאתם מגייסים על רעיון בלבד?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">כרגע אין LOI (Letter of Intent) חתום עם המוכר. מגייסים לפני שהנכס מאובטח.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> לחתום LOI עם אופציה לרכישה בתוך 30–60 יום — עולה $5K–$20K בלבד. הופך את השיחה עם המשקיע ממלגה לעסקה אמיתית.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">16</div><div class="q-text">מי מבקר ומאמת שהכסף שלי הולך לאן שצריך?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">אין עדיין מנגנון ביקורת חיצוני מוגדר.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> (1) Escrow אצל עו"ד מוסמך. (2) Multi-sig wallet — כספי IDO לא נגישים לאיש אחד. (3) רואה חשבון חיצוני לדוחות רבעוניים. (4) Board observer rights לגדולי המשקיעים.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">17</div><div class="q-text">מה קורה אם לא מגיעים ליעד הגיוס — האם אני מקבל חזרה?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">אין מדיניות Soft Cap / Refund Policy מוגדרת בכתב.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> להגדיר Soft Cap של $2M — מתחת לזה, כל הכסף חוזר תוך 14 יום. Hard Cap: $3M. לכלול זאת בכל מסמך השקעה. מגן על כולם.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">18</div><div class="q-text">ה-SEC לא יגיד ש-$WHALE הוא Security — ויסגור לכם הכל?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">אין עדיין Legal Opinion רשמי על סיווג $WHALE.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> להזמין Legal Opinion מעו"ד קריפטו מוסמך — Utility Token vs Security Token. הפרויקט מאוגד ב-Dubai ובבהאמס, מחוץ לסמכות ה-SEC — אבל צריך מסמך שמאשר זאת. עולה $15K–$30K.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">19</div><div class="q-text">מה קורה אם אחד מהמייסדים נפטר, חולה, או עוזב — מה קורה לכספי?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">אין הסכם שותפים מוגדר ואין Key Man Insurance.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> (1) הסכם שותפים מלא — מה קורה אם מישהו עוזב, כיצד מחליפים, מה הפיצוי. (2) Key Man Insurance על שני המייסדים. (3) Succession Plan ברור. מסמכים בסיסיים שכל משקיע מוסדי ידרוש.</div></div>
+    </div>
+  </div>
+
+  <div class="q-card red">
+    <div class="q-header"><div class="q-num">20</div><div class="q-text">למה שלא אקנה קרקע בבהאמס לבד — מה הייחוד שלכם?</div><div class="q-badge red">פער קריטי</div></div>
+    <div class="q-body">
+      <div class="q-answer">יש תשובה אינטואיטיבית טובה — אבל היא לא מכוּמתת ולא מוצגת בצורה שמשכנעת משקיע.</div>
+      <div class="q-action"><div class="q-action-icon">🔴</div><div><strong>פעולה נדרשת:</strong> לכמת את הייחוד: (1) קהל קריפטו = $3T+ בנכסים מחפש בית. (2) NFT = ליקווידיטי שלא קיים בנדל"ן רגיל. (3) DAO = שקיפות ושליטה מלאה. (4) $WHALE Token = upside נוסף. Benchmark: Pineapple Fields $200K → Whale Point $850K+ → Harbour Island $3M–$10M — אנחנו במסלול הזה.</div></div>
+    </div>
+  </div>
+
+  <div class="action-plan">
+    <h2>📋 תוכנית פעולה לפני המשקיע הראשון</h2>
+    <p>7 פעולות קריטיות לסיים לפני שפונים למשקיע — לפי סדר עדיפויות</p>
+    <div class="action-grid">
+      <div class="action-item">
+        <div class="action-n">01</div>
+        <div class="action-txt"><strong>LOI על הקרקע</strong>לחתום Letter of Intent עם המוכר — $5K–$20K. הופך את השיחה מרעיון לעסקה.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">02</div>
+        <div class="action-txt"><strong>Legal Opinion על $WHALE</strong>עו"ד קריפטו — Utility vs Security. $15K–$30K. מבטל את הסיכון הרגולטורי הגדול.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">03</div>
+        <div class="action-txt"><strong>Investor Term Sheet</strong>מסמך נקי עם כל תנאי ה-Seed Round. Cap Table + Tiered Structure.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">04</div>
+        <div class="action-txt"><strong>Soft Cap + Refund Policy</strong>להגדיר $2M Soft Cap בכתב. אם לא מגיעים — כסף חוזר תוך 14 יום.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">05</div>
+        <div class="action-txt"><strong>Portfolio deck לשותף</strong>פרויקטים קודמים, קשרים מקומיים, ניסיון בשטח. Track Record חסר.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">06</div>
+        <div class="action-txt"><strong>הסכם שותפים + Key Man</strong>מה קורה אם אחד עוזב. ביטוח חיים על המייסדים. חובה לכל משקיע מוסדי.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-n">07</div>
+        <div class="action-txt"><strong>Escrow + Multi-sig</strong>Escrow אצל עו"ד + Multi-sig wallet לכספי IDO. שקיפות מלאה לשימוש בכספים.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">🐋 WHALE POINTS GLOBAL LTD  ·  INVESTOR RELATIONS  ·  CONFIDENTIAL — APRIL 2026</div>
+
+</body>
+</html>

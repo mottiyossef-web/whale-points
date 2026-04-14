@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale Points — נדל"ן מבוזר: ניתוח שוק</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Taviraj:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #080D1A;
+    --navy-mid: #0E1628;
+    --navy-light: #16213A;
+    --gold: #C9A84C;
+    --gold-light: #E2C472;
+    --gold-dim: #7A6230;
+    --accent: #00D4FF;
+    --green: #00E5A0;
+    --white: #F5F0E8;
+    --muted: #8A95A8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Taviraj', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 0 60px;
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-whale { font-size: 28px; filter: drop-shadow(0 0 8px rgba(201,168,76,0.5)); }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .logo-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 100px 60px 80px;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  h1 span { color: var(--gold); }
+
+  .hero-desc {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    color: var(--muted);
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-stat .lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0 60px;
+  }
+
+  /* SECTION */
+  section {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+  h2 em { color: var(--gold); font-style: normal; }
+
+  /* COMPETITOR CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-3px);
+  }
+  .card:hover::before { width: 100%; }
+
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-dim);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+    opacity: 0.8;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s, gap 0.2s;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+  }
+  .card-link:hover { color: var(--gold-light); gap: 12px; }
+  .card-link::after { content: '←'; }
+
+  .card-pill {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-top: 12px;
+    margin-left: 6px;
+  }
+  .pill-green { background: rgba(0,229,160,0.1); color: var(--green); border: 1px solid rgba(0,229,160,0.3); }
+  .pill-blue  { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .pill-gold  { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* COMPARISON TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    padding: 16px 20px;
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  th.whale-col { color: var(--accent); }
+
+  td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-weight: 300;
+    vertical-align: middle;
+  }
+
+  td.row-label {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  td.whale-val {
+    color: var(--green);
+    font-weight: 600;
+    background: rgba(0,229,160,0.03);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: rgba(201,168,76,0.03); }
+
+  .check { color: var(--green); }
+  .cross { color: #FF6B6B; }
+
+  /* ADVANTAGE SECTION */
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .adv-item {
+    background: var(--navy-mid);
+    padding: 32px 28px;
+    position: relative;
+  }
+
+  .adv-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .adv-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .adv-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .adv-item .adv-highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* MARKET STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+
+  .stat-box {
+    background: var(--navy-mid);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .stat-box .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-box .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .stat-box .source {
+    font-size: 11px;
+    color: var(--gold-dim);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* CONCLUSION */
+  .conclusion-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(0,212,255,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .conclusion-box::before {
+    content: '🐋';
+    position: absolute;
+    left: 30px; top: 30px;
+    font-size: 80px;
+    opacity: 0.05;
+  }
+
+  .conclusion-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .conclusion-box p {
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+    max-width: 760px;
+    font-weight: 300;
+  }
+
+  .conclusion-box p strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* LINKS SECTION */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .link-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .link-item:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.04);
+  }
+
+  .link-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .link-item .link-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .link-item .link-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    background: var(--navy-mid);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow, h1, .hero-desc, .hero-meta {
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  h1             { animation-delay: 0.25s; }
+  .hero-desc     { animation-delay: 0.4s; }
+  .hero-meta     { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header, section, .divider, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { padding: 60px 24px; }
+    .adv-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    th, td { padding: 12px; font-size: 12px; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <span class="logo-whale">🐋</span>
+    <div>
+      <div class="logo-text">WHALE POINTS</div>
+      <div class="logo-sub">GLOBAL LTD</div>
+    </div>
+  </a>
+  <span class="header-tag">MARKET RESEARCH — APRIL 2026</span>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">ניתוח שוק מקיף</div>
+  <h1>נדל"ן מבוזר<br><span>הפרויקטים שקיימים</span></h1>
+  <p class="hero-desc">סקירת כל פלטפורמות הנדל"ן הטוקניזד הפעילות — ואיפה Whale Points שובר את התבנית</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="num">$10B+</span><span class="lbl">שווי שוק 2025</span></div>
+    <div class="hero-stat"><span class="num">$1.4T</span><span class="lbl">תחזית 2026</span></div>
+    <div class="hero-stat"><span class="num">50%+</span><span class="lbl">CAGR</span></div>
+    <div class="hero-stat"><span class="num">$4T</span><span class="lbl">פוטנציאל 2035</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MARKET STATS -->
+<section>
+  <span class="section-label">// DATA POINTS</span>
+  <h2>השוק ב<em>מספרים</em></h2>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="big">$300B</div>
+      <div class="label">שווי 2024</div>
+      <div class="source">Deloitte</div>
+    </div>
+    <div class="stat-box">
+      <div class="big">12%</div>
+      <div class="label">כבר הטמיעו</div>
+      <div class="source">מחברות נדל"ן גלובליות</div>
+    </div>
+    <div class="stat-box">
+      <div class="big">46%</div>
+      <div class="label">בפיילוט</div>
+      <div class="source">נכון ל-2025</div>
+    </div>
+    <div class="stat-box">
+      <div class="big">$3T</div>
+      <div class="label">תחזית 2030</div>
+      <div class="source">ScienceSoft</div>
+    </div>
+  </div>
+
+  <!-- COMPETITOR CARDS -->
+  <span class="section-label">// COMPETITIVE LANDSCAPE</span>
+  <h2>הפרויקטים <em>הקיימים</em></h2>
+
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-num">01 — פלטפורמה</div>
+      <h3>RealT</h3>
+      <span class="card-tag">FRACTIONAL · ERC-20 · USA</span>
+      <p>הפלטפורמה הותיקה ביותר. כל נכס מקבל LLC ייעודי, וטוקנים ERC-20 מייצגים בעלות חלקית. בעלי הטוקנים מקבלים חלק יומי מהשכירות. השקעה מינימלית $50.</p>
+      <span class="card-pill pill-green">ACTIVE</span>
+      <span class="card-pill pill-blue">$50 MIN</span>
+      <br><br>
+      <a href="https://realt.co" target="_blank" class="card-link">realt.co</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">02 — פלטפורמה</div>
+      <h3>Lofty AI</h3>
+      <span class="card-tag">DAO LLC · ALGORAND · USA</span>
+      <p>מודל "DAO LLC" ייחודי — כל נכס מוחזק בחברה משפטית נפרדת, עם טוקנים על Algorand. פתוח גם למשקיעים לא-מוסמכים. הכנסות שכירות מחולקות יומית.</p>
+      <span class="card-pill pill-green">ACTIVE</span>
+      <span class="card-pill pill-blue">$50 MIN</span>
+      <br><br>
+      <a href="https://www.lofty.ai" target="_blank" class="card-link">lofty.ai</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">03 — פלטפורמה</div>
+      <h3>Binaryx</h3>
+      <span class="card-tag">VACATION RENTALS · BALI · GLOBAL</span>
+      <p>מתמחה בנכסי נופש יוקרתיים (וילות בבאלי). תשואות 30%+ APR. ב-2025 גייסה $5M+ על 20+ נכסים. מרחיבה לאירופה ומונטנגרו ב-2026. Wyoming DAO LLC.</p>
+      <span class="card-pill pill-green">GROWING</span>
+      <span class="card-pill pill-gold">30%+ APR</span>
+      <br><br>
+      <a href="https://binaryx.com" target="_blank" class="card-link">binaryx.com</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">04 — פלטפורמה</div>
+      <h3>Propy</h3>
+      <span class="card-tag">ON-CHAIN CLOSING · CRYPTO ESCROW</span>
+      <p>מאפשרת סגירת עסקאות נדל"ן on-chain עם נאמנות קריפטו. הפחתת זמן עסקה ב-40%. ב-2025 עיבדה $4B+ בעסקאות. 2026: AI-token hybrids לפרציונליזציה אוטומטית.</p>
+      <span class="card-pill pill-green">$4B+ VOLUME</span>
+      <br><br>
+      <a href="https://propy.com" target="_blank" class="card-link">propy.com</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">05 — מקרה מבחן</div>
+      <h3>St. Regis Aspen</h3>
+      <span class="card-tag">LANDMARK · SEC COMPLIANT · 2018</span>
+      <p>הדוגמה הקלאסית: Elevated Returns גייסו $18M על ידי טוקניזציה של ~19% מהאקוויטי של המלון. תוך 18 חודש הטוקן עלה ב-30% — למרות תנאי שוק מאתגרים.</p>
+      <span class="card-pill pill-gold">+30% 18M</span>
+      <span class="card-pill pill-blue">PIONEER</span>
+      <br><br>
+      <a href="https://www.elevatedreturns.com" target="_blank" class="card-link">elevatedreturns.com</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">06 — שוק מוביל</div>
+      <h3>Dubai Tokenization</h3>
+      <span class="card-tag">VARA REGULATED · MIDDLE EAST</span>
+      <p>דובאי הפכה להאב הגדול ביותר לנדל"ן טוקניזד. מכירת וילה ב-$480K נסגרה בפחות מ-5 דקות עם 169 משקיעים מ-40 מדינות. 70% מהקונים — כניסה ראשונה לשוק דובאי.</p>
+      <span class="card-pill pill-green">5 MIN SELLOUT</span>
+      <span class="card-pill pill-gold">REGULATED</span>
+      <br><br>
+      <a href="https://www.dubaifuture.ae" target="_blank" class="card-link">dubaifuture.ae</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">07 — תשתית</div>
+      <h3>DigiShares</h3>
+      <span class="card-tag">WHITE-LABEL · 40+ COUNTRIES</span>
+      <p>מפלטפורמות התשתית לטוקניזציה. White-label לחברות נדל"ן. 90+ ארנקים. ב-2025 עיבדה $1B בניירות ערך. 2026: AI valuations למטרת $2B.</p>
+      <span class="card-pill pill-blue">$1B 2025</span>
+      <br><br>
+      <a href="https://digishares.io" target="_blank" class="card-link">digishares.io</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">08 — תשתית</div>
+      <h3>Zoniqx</h3>
+      <span class="card-tag">ERC-7518 · HEDERA · XRP</span>
+      <p>מובילה בטוקניזציה מוסדית. פרוטוקול zProtocol עם ERC-7518. שיתוף עם StegX ל-$100M+ נדל"ן מוסדי. מטרה: 10% מ-$500B שוק CRE טוקניזד.</p>
+      <span class="card-pill pill-gold">INSTITUTIONAL</span>
+      <br><br>
+      <a href="https://zoniqx.com" target="_blank" class="card-link">zoniqx.com</a>
+    </div>
+
+    <div class="card">
+      <div class="card-num">09 — קונספט</div>
+      <h3>Real Estate DAOs</h3>
+      <span class="card-tag">GOVERNANCE · COMMUNITY OWNED</span>
+      <p>DAO-ים לנדל"ן כמו Balcony DAO — קהילה מנהלת נכסים, מצביעה על רכישות, ומחלקת תשואות. RWA DAO-ים מאפשרים לחברים להחזיק חלק מנכסים פיזיים through NFTs.</p>
+      <span class="card-pill pill-blue">EMERGING</span>
+      <br><br>
+      <a href="https://decir.io/dao-in-real-estate/" target="_blank" class="card-link">decir.io / DAO real estate</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARISON TABLE -->
+<section>
+  <span class="section-label">// HEAD TO HEAD</span>
+  <h2>Whale Points מול <em>כולם</em></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>קריטריון</th>
+          <th>RealT / Lofty</th>
+          <th>Binaryx</th>
+          <th>Dubai Projects</th>
+          <th class="whale-col">🐋 WHALE POINTS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">סוג נכס</td>
+          <td>נכסים קיימים</td>
+          <td>וילות נופש קיימות</td>
+          <td>נכסים קיימים</td>
+          <td class="whale-val">פיתוח מאפס — שכונה שלמה</td>
+        </tr>
+        <tr>
+          <td class="row-label">מיקום</td>
+          <td>ארה"ב — שכונות רגילות</td>
+          <td>באלי, מונטנגרו</td>
+          <td>דובאי</td>
+          <td class="whale-val">Whale Point, Eleuthera — ייחודי בעולם</td>
+        </tr>
+        <tr>
+          <td class="row-label">מנועי הכנסה</td>
+          <td>שכירות בלבד</td>
+          <td>שכירות + עליית ערך</td>
+          <td>שכירות + מכירה</td>
+          <td class="whale-val">מכירה + שכירות + $WHALE Token</td>
+        </tr>
+        <tr>
+          <td class="row-label">קהל יעד</td>
+          <td>Retail $50+</td>
+          <td>Retail / Semi-HNW</td>
+          <td>Global investors</td>
+          <td class="whale-val">UHNW + Crypto Community</td>
+        </tr>
+        <tr>
+          <td class="row-label">קהילה</td>
+          <td class="cross">✗ אין</td>
+          <td class="cross">✗ אין</td>
+          <td class="cross">✗ אין</td>
+          <td class="whale-val check">✓ Gated — חיים בתוך הפרויקט</td>
+        </tr>
+        <tr>
+          <td class="row-label">Token utility</td>
+          <td>דיבידנד בלבד</td>
+          <td>דיבידנד בלבד</td>
+          <td>בעלות בלבד</td>
+          <td class="whale-val">גישה + Governance + Yield + Status</td>
+        </tr>
+        <tr>
+          <td class="row-label">פוטנציאל 5X</td>
+          <td class="cross">✗ נמוך</td>
+          <td>✓ בינוני</td>
+          <td>✓ גבוה</td>
+          <td class="whale-val check">✓✓ מאפס לשכונת יוקרה</td>
+        </tr>
+        <tr>
+          <td class="row-label">מספר נכסים</td>
+          <td>נכסים בודדים</td>
+          <td>20+ נכסים</td>
+          <td>נכסים בודדים</td>
+          <td class="whale-val">55 חלקות — אקו-סיסטם שלם</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ADVANTAGES -->
+<section>
+  <span class="section-label">// UNIQUE VALUE PROPOSITION</span>
+  <h2>למה <em>Whale Points</em> שונה</h2>
+
+  <div class="adv-grid">
+    <div class="adv-item">
+      <span class="adv-icon">🏝️</span>
+      <h4>מיקום בלעדי</h4>
+      <p>Whale Point, Eleuthera — בין הארבור לאוקיינוס. <span class="adv-highlight">אף פרויקט טוקניזד אחר לא קיים שם.</span> שכנים: הווילות הפרטיות של עשירי העולם ב-Harbour Island.</p>
+    </div>
+    <div class="adv-item">
+      <span class="adv-icon">⚙️</span>
+      <h4>פיתוח מאפס = ערך מקסימלי</h4>
+      <p>כל הפלטפורמות הקיימות קונות נכסים <em>קיימים</em>. Whale Points בונה שכונה שלמה — הרווח של ה-developer + ה-token holder <span class="adv-highlight">מצטרפים לאותו מנגנון.</span></p>
+    </div>
+    <div class="adv-item">
+      <span class="adv-icon">🐋</span>
+      <h4>Token = כניסה לקהילה</h4>
+      <p>ב-RealT או Lofty, הטוקן הוא רק השקעה פיננסית. ב-Whale Points, <span class="adv-highlight">הטוקן מקנה גישה לחיים עצמם</span> — ל-gated community, ל-facilities, ל-lifestyle.</p>
+    </div>
+    <div class="adv-item">
+      <span class="adv-icon">💎</span>
+      <h4>3 מנועי הכנסה</h4>
+      <p>רוב הפרויקטים תלויים במנוע אחד. Whale Points: <span class="adv-highlight">מכירות + שכירות + $WHALE Token</span> — שלושה זרמי ערך שמחזקים אחד את השני.</p>
+    </div>
+    <div class="adv-item">
+      <span class="adv-icon">🌊</span>
+      <h4>קהל UHNW ≠ $50 investors</h4>
+      <p>הפלטפורמות הקיימות מדמוקרטיזות. Whale Points <span class="adv-highlight">בונה אקסקלוסיביות</span> — פחות משקיעים, הרבה יותר ערך לכל אחד. מודל אחר לחלוטין.</p>
+    </div>
+    <div class="adv-item">
+      <span class="adv-icon">📈</span>
+      <h4>$100M → $500M</h4>
+      <p>אם הקרקעות שוות $100M היום, לאחר פיתוח שכונת יוקרה השווי יכול להגיע ל-$500M+. <span class="adv-highlight">זה 5X שאף פלטפורמת rental לא יכולה לייצר.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCLUSION -->
+<section>
+  <span class="section-label">// BOTTOM LINE</span>
+  <h2>ה<em>מסקנה</em></h2>
+
+  <div class="conclusion-box">
+    <h3>הפער שקיים בשוק — ואיפה Whale Points ממוקם</h3>
+    <p>כל הפרויקטים הקיימים עובדים על אותו מודל: <strong>לקנות נכסים קיימים → לטוקניז → לחלק שכירות.</strong> זה מודל טוב, אבל הוא commodity. הוא לא מייצר ערך יזמי אמיתי.</p>
+    <p>Whale Points הוא <strong>הפרויקט הראשון שמשלב: יזמות נדל"ן אמיתית + טוקן + גישה לקהילה סגורה + מיקום בלעדי.</strong> זה לא עוד פלטפורמת השקעות — זה בניית נכס ברמת Aspen או Harbour Island, מאפס, עם מנגנון קריפטו שמאפשר לקהל גלובלי להצטרף.</p>
+    <p>השוק מוכן: <strong>$10B+ ב-2025, $1.4T תחזית ב-2026, CAGR 50%+.</strong> המשקיעים מחפשים את פרויקט ה-flagship הבא. Whale Point Estates על Eleuthera יכול להיות בדיוק זה.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LINKS -->
+<section>
+  <span class="section-label">// RESOURCES & LINKS</span>
+  <h2>קישורים <em>רלוונטיים</em></h2>
+
+  <div class="links-grid">
+
+    <a href="https://realt.co" target="_blank" class="link-item">
+      <span class="link-icon">🏠</span>
+      <div><div class="link-title">RealT</div><div class="link-desc">הפלטפורמה הגדולה לנדל"ן טוקניזד בארה"ב. ERC-20 tokens + שכירות יומית.</div></div>
+    </a>
+
+    <a href="https://www.lofty.ai" target="_blank" class="link-item">
+      <span class="link-icon">🔗</span>
+      <div><div class="link-title">Lofty AI</div><div class="link-desc">DAO LLC מודל. Algorand. $50 מינימום. פתוח לכל משקיע.</div></div>
+    </a>
+
+    <a href="https://binaryx.com" target="_blank" class="link-item">
+      <span class="link-icon">🌴</span>
+      <div><div class="link-title">Binaryx</div><div class="link-desc">וילות נופש בינלאומיות (באלי). 30%+ APR. Wyoming DAO LLC.</div></div>
+    </a>
+
+    <a href="https://propy.com" target="_blank" class="link-item">
+      <span class="link-icon">⛓️</span>
+      <div><div class="link-title">Propy</div><div class="link-desc">סגירות נדל"ן on-chain. Crypto escrow. $4B+ עסקאות ב-2025.</div></div>
+    </a>
+
+    <a href="https://digishares.io" target="_blank" class="link-item">
+      <span class="link-icon">🏗️</span>
+      <div><div class="link-title">DigiShares</div><div class="link-desc">תשתית White-label לטוקניזציה. 40+ מדינות. $1B ניירות ערך ב-2025.</div></div>
+    </a>
+
+    <a href="https://zoniqx.com" target="_blank" class="link-item">
+      <span class="link-icon">⚙️</span>
+      <div><div class="link-title">Zoniqx</div><div class="link-desc">ERC-7518. מוסדי. Hedera + XRP. שותפות עם StegX ל-$100M+.</div></div>
+    </a>
+
+    <a href="https://www.elevatedreturns.com" target="_blank" class="link-item">
+      <span class="link-icon">⛷️</span>
+      <div><div class="link-title">St. Regis Aspen / Elevated Returns</div><div class="link-desc">ה-case study הקלאסי: $18M גיוס, +30% תוך 18 חודש.</div></div>
+    </a>
+
+    <a href="https://www.scnsoft.com/investment/tokenization-to-redefine-investing-in-real-estate" target="_blank" class="link-item">
+      <span class="link-icon">📊</span>
+      <div><div class="link-title">ScienceSoft — Real Estate Tokenization 2026</div><div class="link-desc">דו"ח שוק מקיף. תחזיות עד 2030. מגמות ורגולציה.</div></div>
+    </a>
+
+    <a href="https://brevitas.com/blog/tokenized-real-estate-how-the-next-cycle-of-ownership-could-be-fractional-and-global" target="_blank" class="link-item">
+      <span class="link-icon">🌐</span>
+      <div><div class="link-title">Brevitas — The Next Cycle of Ownership</div><div class="link-desc">ניתוח מעמיק של מגמות נדל"ן טוקניזד גלובלי ב-2025-2026.</div></div>
+    </a>
+
+    <a href="https://www.legalnodes.com/article/real-estate-tokenization" target="_blank" class="link-item">
+      <span class="link-icon">⚖️</span>
+      <div><div class="link-title">Legal Nodes — Tokenized Real Estate Legal Guide</div><div class="link-desc">מדריך משפטי מקיף: רגולציה, מבני SPV, דרישות ציות גלובלי.</div></div>
+    </a>
+
+    <a href="https://4irelabs.com/articles/real-estate-tokenization/" target="_blank" class="link-item">
+      <span class="link-icon">📈</span>
+      <div><div class="link-title">4IRE Labs — $4T Market Guide 2026</div><div class="link-desc">מדריך שוק הנדל"ן הטוקניזד עם תחזיות ל-2026 ומעבר.</div></div>
+    </a>
+
+    <a href="https://decir.io/dao-in-real-estate/" target="_blank" class="link-item">
+      <span class="link-icon">🏛️</span>
+      <div><div class="link-title">DeCir — Real Estate DAOs Guide</div><div class="link-desc">מדריך ל-DAO-ים בנדל"ן: Balcony DAO ואחרים. מבנה + governance.</div></div>
+    </a>
+
+    <a href="https://midlandsinbusiness.com/real-world-asset-daos-a-guide-to-investing-in-tokenized-physical-assets" target="_blank" class="link-item">
+      <span class="link-icon">💡</span>
+      <div><div class="link-title">RWA DAOs — Investor Guide 2026</div><div class="link-desc">מדריך מקיף למשקיעים ב-RWA DAOs. טיפים, סיכונים, אסטרטגיות.</div></div>
+    </a>
+
+    <a href="https://www.dubaifuture.ae" target="_blank" class="link-item">
+      <span class="link-icon">🏙️</span>
+      <div><div class="link-title">Dubai Future Foundation</div><div class="link-desc">הרגולציה החדשנית של דובאי לנדל"ן טוקניזד. VARA. מודל לעולם.</div></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span>🐋</span>
+    WHALE POINTS — GLOBAL LTD
+  </div>
+  <div class="footer-note">INTERNAL RESEARCH — APRIL 2026 — CONFIDENTIAL</div>
+</footer>
+
+</body>
+</html>

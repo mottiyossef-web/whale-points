@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale Points — Project Breakdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080D1A;
+  --gold: #C9A84C;
+  --gold-light: #e0be6a;
+  --accent: #00D4FF;
+  --green: #00E5A0;
+  --red: #ff5555;
+  --yellow: #f5c842;
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --border: #e8e0d0;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:13px; line-height:1.6; }
+
+/* TOPBAR */
+.topbar { background:var(--navy); padding:16px 48px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(201,168,76,0.2); }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-whale { width:42px; height:42px; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.logo-name { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--gold); letter-spacing:1px; display:block; }
+.logo-sub { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:4px; color:rgba(255,255,255,0.3); display:block; }
+.topbar-right { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.25); }
+
+/* HERO */
+.hero { background:linear-gradient(135deg, var(--navy) 0%, #0d1f40 100%); padding:48px 48px 44px; position:relative; overflow:hidden; }
+.hero::before { content:'🐋'; position:absolute; left:-10px; bottom:-20px; font-size:160px; opacity:0.04; }
+.hero-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:4px; color:var(--accent); margin-bottom:10px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:34px; font-weight:900; color:#f0ead8; line-height:1.2; margin-bottom:10px; }
+.hero h1 span { color:var(--gold); }
+.hero-sub { font-size:13px; color:rgba(255,255,255,0.45); max-width:560px; }
+
+/* STATS */
+.stats { display:flex; background:white; border-bottom:2px solid var(--border); }
+.stat { flex:1; padding:18px 24px; text-align:center; border-left:1px solid var(--border); }
+.stat:first-child { border-left:none; }
+.stat-n { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; display:block; }
+.stat-l { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1px; color:var(--muted); text-transform:uppercase; }
+
+/* MAIN */
+.main { max-width:1080px; margin:0 auto; padding:40px 40px 60px; }
+
+/* DOMAIN */
+.domain { margin-bottom:48px; }
+.domain-header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 22px;
+  border-radius:12px 12px 0 0;
+  border:1px solid var(--border);
+  border-bottom:none;
+}
+.domain-icon { font-size:22px; }
+.domain-title { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:white; }
+.domain-subtitle { font-size:11px; color:rgba(255,255,255,0.55); margin-top:1px; }
+.domain-count { margin-right:auto; font-family:'Space Mono',monospace; font-size:10px; color:rgba(255,255,255,0.4); }
+
+/* TABLE */
+.t { width:100%; border-collapse:collapse; border:1px solid var(--border); border-radius:0 0 12px 12px; overflow:hidden; background:white; }
+.t thead tr { background:#f0f4f8; }
+.t th { padding:10px 16px; text-align:right; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:400; border-bottom:2px solid var(--border); }
+.t td { padding:13px 16px; border-bottom:1px solid var(--border); vertical-align:top; }
+.t tr:last-child td { border-bottom:none; }
+.t tr:hover td { background:#fafaf7; }
+
+/* cells */
+.item-name { font-weight:600; color:var(--text); font-size:13px; }
+.item-desc { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.5; }
+.item-output { font-size:11px; color:var(--navy); background:#f0f4f8; padding:2px 8px; border-radius:4px; display:inline-block; font-family:'Space Mono',monospace; }
+.item-who { font-size:11px; color:var(--muted); font-family:'Space Mono',monospace; }
+
+/* STATUS BADGE */
+.status { padding:3px 10px; border-radius:20px; font-size:10px; font-family:'Space Mono',monospace; font-weight:700; letter-spacing:1px; white-space:nowrap; }
+.s-open    { background:#fee2e2; color:#991b1b; }
+.s-partial { background:#fef9c3; color:#92400e; }
+.s-done    { background:#dcfce7; color:#15803d; }
+.s-plan    { background:#dbeafe; color:#1e40af; }
+
+/* PRIORITY */
+.pri { display:flex; align-items:center; gap:5px; }
+.pri-dot { width:8px; height:8px; border-radius:50%; }
+.pri-txt { font-size:11px; font-family:'Space Mono',monospace; color:var(--muted); }
+
+/* DOMAIN COLORS */
+.d1 .domain-header { background:linear-gradient(135deg,#1a3a5c,#0f2340); }
+.d2 .domain-header { background:linear-gradient(135deg,#1a4a2a,#0f3020); }
+.d3 .domain-header { background:linear-gradient(135deg,#4a2a1a,#2a1508); }
+.d4 .domain-header { background:linear-gradient(135deg,#3a1a4a,#220f30); }
+.d5 .domain-header { background:linear-gradient(135deg,#1a3a4a,#0f2530); }
+
+.d1 .t thead tr { background:#eef4fb; }
+.d2 .t thead tr { background:#eefbf2; }
+.d3 .t thead tr { background:#fdf5ee; }
+.d4 .t thead tr { background:#f5eefb; }
+.d5 .t thead tr { background:#eef8fb; }
+
+/* FOOTER */
+.footer { background:var(--navy); color:rgba(255,255,255,0.25); text-align:center; padding:22px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-whale">🐋</div>
+    <div>
+      <span class="logo-name">WHALE POINTS</span>
+      <span class="logo-sub">GLOBAL LTD</span>
+    </div>
+  </div>
+  <div class="topbar-right">PROJECT MASTER PLAN  ·  APRIL 2026  ·  INTERNAL</div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">PROJECT BREAKDOWN — MASTER TABLE</div>
+  <h1>כל מה שצריך לסגור<br><span>לפי 5 עולמות</span></h1>
+  <div class="hero-sub">פירוק מלא של כל נושא לתת-נושאים, סטטוס, פלט מצופה, ועדיפות — מסמך העבודה המרכזי של Whale Points.</div>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="stat-n" style="color:#dc2626">24</span><span class="stat-l">פתוח / לא התחיל</span></div>
+  <div class="stat"><span class="stat-n" style="color:#b45309">11</span><span class="stat-l">בתהליך חלקי</span></div>
+  <div class="stat"><span class="stat-n" style="color:#16a34a">8</span><span class="stat-l">הושלם ✓</span></div>
+  <div class="stat"><span class="stat-n" style="color:#1d4ed8">43</span><span class="stat-l">סה"כ משימות</span></div>
+</div>
+
+<div class="main">
+
+  <!-- ======= DOMAIN 1: LEGAL ======= -->
+  <div class="domain d1">
+    <div class="domain-header">
+      <div class="domain-icon">⚖️</div>
+      <div>
+        <div class="domain-title">Legal & Corporate — המבנה המשפטי</div>
+        <div class="domain-subtitle">חברות, חוזים, רגולציה, הגנה על משקיעים ומייסדים</div>
+      </div>
+      <div class="domain-count">9 פריטים</div>
+    </div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th style="width:26%">נושא</th>
+          <th style="width:28%">מה צריך לעשות</th>
+          <th style="width:18%">פלט מצופה</th>
+          <th style="width:12%">סטטוס</th>
+          <th style="width:10%">עדיפות</th>
+          <th style="width:6%">אחראי</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="item-name">הקמת Whale Points Global Ltd</div><div class="item-desc">חברת האם — Dubai DIFC</div></td>
+          <td>פתיחת חברה ב-Dubai DIFC, מינוי מנהלים, חשבון בנק</td>
+          <td><span class="item-output">Certificate of Incorporation</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">הקמת Whale Points Bahamas Ltd</div><div class="item-desc">חברה תפעולית — DARE Act 2024</div></td>
+          <td>רישום חברה בבהאמס, עו"ד מקומי, חשבון בנק מקומי</td>
+          <td><span class="item-output">Bahamas LLC Docs</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד מקומי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">BIA Permit</div><div class="item-desc">היתר רכישת קרקע לזרים (+2 אקר)</div></td>
+          <td>הגשת בקשה ל-Bahamas Investment Authority, תיעוד, אגרות</td>
+          <td><span class="item-output">BIA Approval Letter</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד בהאמס</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">הסכם שותפים</div><div class="item-desc">מוטי + ידו — חלוקת אחזקות, תפקידים, exit</div></td>
+          <td>הגדרת Equity split, vesting, מה קורה אם מישהו עוזב, dispute resolution</td>
+          <td><span class="item-output">Shareholders Agreement</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">שניהם + עו"ד</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Legal Opinion — $WHALE Token</div><div class="item-desc">Utility vs Security classification</div></td>
+          <td>עו"ד קריפטו מוסמך, חוות דעת כתובה על סיווג הטוקן תחת דיני ניירות ערך</td>
+          <td><span class="item-output">Legal Opinion Letter</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד קריפטו</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">חוזה רכישת קרקע</div><div class="item-desc">Sapphire Pineapple — עם המוכר</div></td>
+          <td>LOI → Due Diligence → Purchase Agreement, title search, title insurance</td>
+          <td><span class="item-output">Purchase Agreement</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">מוטי + עו"ד</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Key Man Insurance</div><div class="item-desc">ביטוח חיים + נכות על המייסדים</div></td>
+          <td>פוליסת ביטוח חיים על שני המייסדים לטובת החברה — מינימום $2M לאיש</td>
+          <td><span class="item-output">Insurance Policy</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">חוזי NFT + חכירה</div><div class="item-desc">תנאים משפטיים ל-3 סוגי ה-NFT</div></td>
+          <td>חוזה לכל סוג NFT — בעלות, שכירות, גישה. כולל תנאי DAO ומנגנון כניסה/יציאה</td>
+          <td><span class="item-output">NFT Legal Framework</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">עו"ד קריפטו</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Privacy Policy + Terms</div><div class="item-desc">מדיניות פרטיות לפלטפורמה</div></td>
+          <td>GDPR, מדיניות אנונימיות (ארנק+כינוי), תנאי שימוש לאפליקציה ולאתר</td>
+          <td><span class="item-output">Legal Docs Package</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">עו"ד + Dev</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= DOMAIN 2: REAL ESTATE ======= -->
+  <div class="domain d2">
+    <div class="domain-header">
+      <div class="domain-icon">🏝</div>
+      <div>
+        <div class="domain-title">Real Estate — הנדל"ן הפיזי</div>
+        <div class="domain-subtitle">קרקע, תכנון, בנייה, תשתיות, פיתוח</div>
+      </div>
+      <div class="domain-count">9 פריטים</div>
+    </div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th style="width:26%">נושא</th>
+          <th style="width:28%">מה צריך לעשות</th>
+          <th style="width:18%">פלט מצופה</th>
+          <th style="width:12%">סטטוס</th>
+          <th style="width:10%">עדיפות</th>
+          <th style="width:6%">אחראי</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="item-name">LOI — Sapphire Pineapple</div><div class="item-desc">Letter of Intent עם המוכר</div></td>
+          <td>פנייה ל-Marisol (+1 242 424 5665), סיור, הצעת מחיר $1.1M–$1.2M, חתימת LOI עם אופציה 60 יום</td>
+          <td><span class="item-output">LOI Signed</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">מוטי + ידו</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Due Diligence על הקרקע</div><div class="item-desc">בדיקות לפני רכישה</div></td>
+          <td>Title search, survey, environmental check, zoning verification, liens check, utilities availability</td>
+          <td><span class="item-output">DD Report</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד + מהנדס</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Rezoning / Planning Approval</div><div class="item-desc">אישור תכנוני לפיתוח 31 מגרשים</div></td>
+          <td>הגשה ל-Town Planning Dept, תכניות קיימות מוכנות — יתרון. אישור שימוש + צפיפות</td>
+          <td><span class="item-output">Planning Permit</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">אדריכל + עו"ד</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">גיוס אדריכל מקומי</div><div class="item-desc">עדכון תוכניות קיימות + עיצוב Whale Point</div></td>
+          <td>תוכניות אדריכליות קיימות — צריך עדכון לוויזואל Whale Points. גיוס אדריכל מורשה בבהאמס</td>
+          <td><span class="item-output">Architectural Plans v2</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">ידו + אדריכל</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">תוכנית תשתיות</div><div class="item-desc">כבישים, חשמל, מים, ביוב, Off-grid</div></td>
+          <td>Solar + Battery system, התפלת מים, דרכי גישה, ביוב. תכנון מפורט + הצעות מחיר מקבלנים</td>
+          <td><span class="item-output">Infrastructure Plan + Budget</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">מהנדס + קבלן</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">בחירת שיטת בנייה</div><div class="item-desc">Prefab סין + יסודות מקומיים vs בנייה מקומית</div></td>
+          <td>קבלת הצעות מחיר Prefab מסין, השוואה לבנייה מקומית, בחירת שיטה וספק, חוזה</td>
+          <td><span class="item-output">Construction Strategy + Quotes</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">ידו + קבלן</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">סיווג וילות — 3 קטגוריות</div><div class="item-desc">Oceanfront / View / Interior pricing tiers</div></td>
+          <td>מיפוי כל 31 המגרשים, הגדרת tier לכל אחד, תמחור סופי, כולל מגרש מסחרי</td>
+          <td><span class="item-output">Lot Classification Map</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">מוטי + אדריכל</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Property Management Plan</div><div class="item-desc">ניהול שוטף של הוילות המושכרות</div></td>
+          <td>חברת ניהול מקומית / in-house, תמחור שכירות, Airbnb + direct, תחזוקה, Concierge</td>
+          <td><span class="item-output">Management Agreement</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">ביטוח נכס + הוריקן</div><div class="item-desc">כיסוי ביטוחי לכל שלבי הפיתוח</div></td>
+          <td>ביטוח בנייה, ביטוח נכס מוגמר, כיסוי הוריקן, ביטוח אחריות מקצועית לקבלנים</td>
+          <td><span class="item-output">Insurance Package</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">מוטי + סוכן</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= DOMAIN 3: TOKEN & BLOCKCHAIN ======= -->
+  <div class="domain d3">
+    <div class="domain-header">
+      <div class="domain-icon">🪙</div>
+      <div>
+        <div class="domain-title">Token & Blockchain — $WHALE + NFT + DAO</div>
+        <div class="domain-subtitle">Solana, Smart Contracts, NFT 3 סוגים, Whale Market, Oracle</div>
+      </div>
+      <div class="domain-count">10 פריטים</div>
+    </div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th style="width:26%">נושא</th>
+          <th style="width:28%">מה צריך לעשות</th>
+          <th style="width:18%">פלט מצופה</th>
+          <th style="width:12%">סטטוס</th>
+          <th style="width:10%">עדיפות</th>
+          <th style="width:6%">אחראי</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="item-name">Technical Specification</div><div class="item-desc">מפרט טכני מלא לכל המערכת</div></td>
+          <td>מסמך ארכיטקטורה מלא — כל smart contract, כל מודול, APIs, DB schema, security model</td>
+          <td><span class="item-output">Tech Spec Document</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">CTO / Dev Lead</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">$WHALE Token — Solana</div><div class="item-desc">1B supply, tokenomics, mint</div></td>
+          <td>Solana SPL Token, mint authority, freeze authority, distribution wallet setup, vesting contracts</td>
+          <td><span class="item-output">Token Deployed on Devnet</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">NFT סוג 1 — Ownership</div><div class="item-desc">בעלות בלעדית על וילה</div></td>
+          <td>Metaplex NFT, 1 per lot, transfer logic, DAO voting rights embedded, property registry oracle link</td>
+          <td><span class="item-output">Ownership NFT Contract</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">NFT סוג 2 — Revenue Share</div><div class="item-desc">השקעה + % מהכנסות שכירות</div></td>
+          <td>Fractional ownership model, automatic revenue distribution via smart contract, oracle rent data feed</td>
+          <td><span class="item-output">Revenue Share Contract</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">NFT סוג 3 — Access</div><div class="item-desc">גישה זמנית לתאריכים מוגדרים</div></td>
+          <td>Time-bound NFT, automatic expiry, booking system integration, calendar lock logic</td>
+          <td><span class="item-output">Access NFT Contract</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">DAO + מערכת הצבעות</div><div class="item-desc">ממשל קהילתי מלא</div></td>
+          <td>Voting weights (תושב פעיל=3, Ownership=2, Revenue=1), ספי הצבעה, proposal system, timelock, sanctions</td>
+          <td><span class="item-output">DAO Smart Contract</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Whale Market</div><div class="item-desc">מרקטפלייס לקנייה/מכירת NFT</div></td>
+          <td>Secondary market, escrow logic, royalty fees (2.5%), listing/delisting, search + filter</td>
+          <td><span class="item-output">Marketplace MVP</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Whale Score</div><div class="item-desc">מערכת דירוג 5 מימדים, 4 רמות</div></td>
+          <td>Algorithm: Legendary/Diamond/Blue/Under Review. Input: stake, activity, tenure, compliance, contributions</td>
+          <td><span class="item-output">Whale Score Engine</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Oracle Infrastructure</div><div class="item-desc">חיבור עולם פיזי לבלוקצ'יין</div></td>
+          <td>Chainlink integration, property data feeds, rental income verification, occupancy status, identity verification</td>
+          <td><span class="item-output">Oracle Network Live</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Security Audit — CertiK / OtterSec</div><div class="item-desc">ביקורת אבטחה על כל הקוד</div></td>
+          <td>Full audit של כל smart contracts לפני mainnet. CertiK או OtterSec. תיקון ממצאים.</td>
+          <td><span class="item-output">Audit Report + Badge</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף (לפני IDO)</div></div></td>
+          <td class="item-who">Dev + Auditor</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= DOMAIN 4: FUNDRAISING ======= -->
+  <div class="domain d4">
+    <div class="domain-header">
+      <div class="domain-icon">💰</div>
+      <div>
+        <div class="domain-title">Fundraising — גיוס הון</div>
+        <div class="domain-subtitle">Seed Round, IDO, Term Sheet, Cap Table, Investor Relations</div>
+      </div>
+      <div class="domain-count">8 פריטים</div>
+    </div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th style="width:26%">נושא</th>
+          <th style="width:28%">מה צריך לעשות</th>
+          <th style="width:18%">פלט מצופה</th>
+          <th style="width:12%">סטטוס</th>
+          <th style="width:10%">עדיפות</th>
+          <th style="width:6%">אחראי</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="item-name">Investor Term Sheet</div><div class="item-desc">תנאי ה-Seed Round בכתב</div></td>
+          <td>מינימום $100K, Tiered structure, ROI, מועדי תשואה, זכויות הצבעה, $WHALE allocation, קדימות לוילה</td>
+          <td><span class="item-output">Term Sheet v1</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">מוטי + עו"ד</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Cap Table</div><div class="item-desc">טבלת אחזקות מסודרת</div></td>
+          <td>מייסדים, Seed investors, DAO Treasury, Team, Expansion — לפי טוקנומיקס מאושר</td>
+          <td><span class="item-output">Cap Table Document</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Soft Cap + Refund Policy</div><div class="item-desc">מנגנון הגנה למשקיעים</div></td>
+          <td>$2M Soft Cap מוגדר בחוזה. אם לא מגיעים — כסף חוזר תוך 14 יום. Escrow מוגדר.</td>
+          <td><span class="item-output">Refund Clause in Contract</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Escrow Structure</div><div class="item-desc">ניהול כספי משקיעים בבטחה</div></td>
+          <td>Escrow אצל עו"ד מוסמך. Multi-sig wallet לכספי IDO (3-of-5). Release milestones מוגדרים.</td>
+          <td><span class="item-output">Escrow Agreement</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">עו"ד + Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Seed Investor Deck</div><div class="item-desc">Pitch לגיוס $3M ראשון</div></td>
+          <td>Deck מותאם ל-5–8 משקיעים בסיסיים. כולל: ניתוח כלכלי, תרחישים, מפת דרכים, team</td>
+          <td><span class="item-output">Investor Deck PDF</span></td>
+          <td><span class="status s-done">מוכן ✓</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#16a34a"></div><div class="pri-txt">הושלם</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">IDO Strategy — $WHALE</div><div class="item-desc">תוכנית הנפקה ציבורית של הטוקן</div></td>
+          <td>בחירת פלטפורמה (Raydium / Jupiter / Orca), תמחור, vesting schedule, KYC/AML, marketing</td>
+          <td><span class="item-output">IDO Roadmap</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">מוטי + Dev</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Partner Track Record Deck</div><div class="item-desc">Portfolio של ידו בנדל"ן בבהאמס</div></td>
+          <td>פרויקטים קודמים, תמונות, מספרים, לקוחות/רפרנסים, קשרים מקומיים</td>
+          <td><span class="item-output">Portfolio Deck</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#dc2626"></div><div class="pri-txt">דחוף</div></div></td>
+          <td class="item-who">ידו</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Reporting למשקיעים</div><div class="item-desc">דיווח רבעוני שוטף</div></td>
+          <td>תבנית דוח רבעוני: תזרים, עדכון בנייה, KPIs, snapshots מהשטח. רואה חשבון חיצוני.</td>
+          <td><span class="item-output">Reporting Template</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">מוטי + רו"ח</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= DOMAIN 5: OPERATIONS ======= -->
+  <div class="domain d5">
+    <div class="domain-header">
+      <div class="domain-icon">⚙️</div>
+      <div>
+        <div class="domain-title">Business Operations — הפעלת העסק</div>
+        <div class="domain-subtitle">שיווק, קהילה, אפליקציה, שכירות, DAO governance</div>
+      </div>
+      <div class="domain-count">7 פריטים</div>
+    </div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th style="width:26%">נושא</th>
+          <th style="width:28%">מה צריך לעשות</th>
+          <th style="width:18%">פלט מצופה</th>
+          <th style="width:12%">סטטוס</th>
+          <th style="width:10%">עדיפות</th>
+          <th style="width:6%">אחראי</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="item-name">Web3 App — React Native</div><div class="item-desc">אפליקציה מובייל + ווב</div></td>
+          <td>Wallet connect, NFT dashboard, DAO voting, Whale Market, booking, Whale Score display</td>
+          <td><span class="item-output">App MVP Live</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">Dev Team</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">אתר שיווקי + Landing Page</div><div class="item-desc">נוכחות דיגיטלית ציבורית</div></td>
+          <td>whalepoints.io, Whitepaper, tokenomics, team, roadmap, waitlist. SEO + Web3 community targeting</td>
+          <td><span class="item-output">Website Live</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">Dev + מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Community Building</div><div class="item-desc">Discord, Twitter/X, Telegram</div></td>
+          <td>הקמת Discord server, Twitter/X account, Telegram group. תוכן, KOLs, AMAs, Whitelist campaign</td>
+          <td><span class="item-output">5,000 members pre-IDO</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">CMO / מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Whitepaper — עדכון</div><div class="item-desc">מסמך מלא לקהילה ולמשקיעים</div></td>
+          <td>Whitepaper קיים — עדכון עם פרטי Sapphire Pineapple, tokenomics סופי, DAO rules, legal structure</td>
+          <td><span class="item-output">Whitepaper v2</span></td>
+          <td><span class="status s-done">בסיס מוכן ✓</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#f5c842"></div><div class="pri-txt">גבוה</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Sales & Marketing Plan</div><div class="item-desc">מכירת 31 הוילות</div></td>
+          <td>Pre-sale לקהילה לפני IDO, pricing strategy, Whale Market listings, agent network בבהאמס, virtual tours</td>
+          <td><span class="item-output">Sales Playbook</span></td>
+          <td><span class="status s-open">לא התחיל</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">מוטי</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">DAO Governance Rules</div><div class="item-desc">חוקת הקהילה</div></td>
+          <td>כתיבת הקונסטיטוציה: ספי הצבעה, זכויות דיירים, מנגנון סנקציות, תקציב קהילתי, תיקון חוקה</td>
+          <td><span class="item-output">Community Constitution</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">מוטי + קהילה</td>
+        </tr>
+        <tr>
+          <td><div class="item-name">Visa & Residency Program</div><div class="item-desc">תוכנית ויזה לדיירים</div></td>
+          <td>3 שכבות: תייר 8 חודשים, Home Owner's Card $250/שנה, תושבות קבועה $1M+. עבודה מול ממשלת בהאמס</td>
+          <td><span class="item-output">Visa Program Guide</span></td>
+          <td><span class="status s-partial">חלקי</span></td>
+          <td><div class="pri"><div class="pri-dot" style="background:#6b7280"></div><div class="pri-txt">בינוני</div></div></td>
+          <td class="item-who">עו"ד + ממשלה</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">🐋 WHALE POINTS GLOBAL LTD  ·  PROJECT MASTER PLAN  ·  INTERNAL USE ONLY  ·  APRIL 2026</div>
+
+</body>
+</html>

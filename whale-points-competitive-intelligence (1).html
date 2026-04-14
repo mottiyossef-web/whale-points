@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale Points — Competitive Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #080D1A;
+  --gold: #C9A84C;
+  --gold-l: #e0be6a;
+  --accent: #00D4FF;
+  --green: #00E5A0;
+  --red: #ff5555;
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --border: #e8e0d0;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:13px; line-height:1.7; }
+
+.topbar { background:var(--navy); padding:16px 52px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(201,168,76,0.2); }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-w { width:40px; height:40px; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.logo-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--gold); letter-spacing:1px; display:block; }
+.logo-sub { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:4px; color:rgba(255,255,255,0.3); display:block; }
+.topbar-r { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.25); }
+
+.hero { background:linear-gradient(135deg,var(--navy) 0%,#0d1f40 100%); padding:48px 52px 44px; position:relative; overflow:hidden; }
+.hero::before { content:'🐋'; position:absolute; left:-10px; bottom:-30px; font-size:150px; opacity:0.04; }
+.hero-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:4px; color:var(--accent); margin-bottom:10px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:32px; font-weight:900; color:#f0ead8; line-height:1.2; margin-bottom:10px; }
+.hero h1 span { color:var(--gold); }
+.hero-sub { font-size:13px; color:rgba(255,255,255,0.45); max-width:580px; }
+
+.main { max-width:1060px; margin:0 auto; padding:40px 40px 60px; }
+
+/* PROJECT CARD */
+.proj { background:var(--card); border:1px solid var(--border); border-radius:16px; margin-bottom:36px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.proj-header { display:flex; align-items:flex-start; gap:20px; padding:24px 28px 20px; border-bottom:1px solid var(--border); }
+.proj-logo { width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
+.proj-meta { flex:1; }
+.proj-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--navy); }
+.proj-tagline { font-size:12px; color:var(--muted); margin-top:2px; }
+.proj-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.tag { padding:2px 10px; border-radius:20px; font-size:10px; font-family:'Space Mono',monospace; border:1px solid; }
+.tag.blue  { background:#dbeafe; color:#1e40af; border-color:#93c5fd; }
+.tag.green { background:#dcfce7; color:#15803d; border-color:#86efac; }
+.tag.gold  { background:#fef9c3; color:#92400e; border-color:#fde68a; }
+.tag.red   { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+.proj-raise { text-align:left; flex-shrink:0; }
+.proj-raise-val { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--navy); display:block; }
+.proj-raise-lbl { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+
+.proj-body { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; }
+@media(max-width:700px){ .proj-body { grid-template-columns:1fr; } }
+.proj-col { padding:20px 24px; border-left:1px solid var(--border); }
+.proj-col:first-child { border-left:none; }
+.col-title { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+.col-list { list-style:none; }
+.col-list li { padding:5px 0; border-bottom:1px solid #f0ece4; font-size:12px; display:flex; gap:6px; }
+.col-list li:last-child { border-bottom:none; }
+.col-list li::before { content:'→'; color:var(--accent); flex-shrink:0; }
+
+/* LESSONS */
+.lessons { background:linear-gradient(135deg,#f0fdf4,#ecfdf5); border:1px solid #86efac; border-radius:12px; padding:18px 22px; margin-top:8px; }
+.lessons-title { font-family:'Playfair Display',serif; font-size:13px; font-weight:700; color:#15803d; margin-bottom:10px; }
+.lessons-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+@media(max-width:600px){ .lessons-grid { grid-template-columns:1fr; } }
+.lesson { display:flex; gap:8px; align-items:flex-start; font-size:12px; }
+.lesson-icon { flex-shrink:0; }
+.lesson-text strong { color:var(--navy); display:block; font-size:12px; }
+.lesson-text span { color:var(--muted); }
+
+/* COMPARISON TABLE */
+.comp { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-top:48px; }
+.comp-header { background:var(--navy); padding:20px 28px; }
+.comp-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--gold); }
+.comp-sub { font-size:12px; color:rgba(255,255,255,0.4); margin-top:3px; }
+.ct { width:100%; border-collapse:collapse; }
+.ct th { padding:12px 16px; text-align:right; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); background:#f8f5ee; border-bottom:2px solid var(--border); font-weight:400; }
+.ct td { padding:13px 16px; border-bottom:1px solid var(--border); font-size:12px; vertical-align:top; }
+.ct tr:last-child td { border-bottom:none; }
+.ct .cat { font-weight:700; color:var(--navy); font-family:'Playfair Display',serif; font-size:13px; }
+.ct .wp { background:#fffbeb; font-weight:600; color:#92400e; }
+.ct .good { color:#15803d; }
+.ct .bad  { color:#991b1b; }
+.ct .med  { color:#92400e; }
+
+/* KEY TAKEAWAY */
+.takeaway { background:linear-gradient(135deg,var(--navy),#0d1f40); border-radius:14px; padding:30px 36px; margin-top:40px; color:white; }
+.takeaway h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:var(--gold); margin-bottom:6px; }
+.takeaway p { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:22px; }
+.takeaway-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:600px){ .takeaway-grid { grid-template-columns:1fr; } }
+.t-item { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; }
+.t-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--gold); font-weight:700; margin-bottom:4px; }
+.t-title { font-size:13px; font-weight:600; color:white; margin-bottom:3px; }
+.t-body { font-size:11px; color:rgba(255,255,255,0.6); line-height:1.5; }
+
+.footer { background:var(--navy); color:rgba(255,255,255,0.25); text-align:center; padding:22px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; margin-top:60px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-w">🐋</div>
+    <div><span class="logo-name">WHALE POINTS</span><span class="logo-sub">GLOBAL LTD</span></div>
+  </div>
+  <div class="topbar-r">COMPETITIVE INTELLIGENCE  ·  APRIL 2026  ·  INTERNAL</div>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">MARKET RESEARCH — COMPARABLE PROJECTS</div>
+  <h1>מי עשה את זה לפנינו<br><span>ומה למדנו מהם</span></h1>
+  <div class="hero-sub">4 פרויקטים שגייסו כסף אמיתי בשנים 2023–2025 — דומים ל-Whale Points. ניתוח מה עבד, מה לא, ומה אפשר לקחת.</div>
+</div>
+
+<div class="main">
+
+  <!-- ====== PROJECT 1: PACASO ====== -->
+  <div class="proj">
+    <div class="proj-header">
+      <div class="proj-logo" style="background:#fef3c7;">🏡</div>
+      <div class="proj-meta">
+        <div class="proj-name">Pacaso</div>
+        <div class="proj-tagline">Luxury Co-Ownership Vacation Homes · San Francisco, 2020 · Expanding to Caribbean</div>
+        <div class="proj-tags">
+          <span class="tag blue">Luxury Real Estate</span>
+          <span class="tag gold">Co-Ownership</span>
+          <span class="tag green">מקבל קריפטו</span>
+          <span class="tag blue">Reg A+ Public</span>
+          <span class="tag green">40+ יעדים</span>
+        </div>
+      </div>
+      <div class="proj-raise">
+        <span class="proj-raise-val">$300M+</span>
+        <span class="proj-raise-lbl">גויס סה"כ</span>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">$72.5M ב-2025 בלבד</div>
+        <div style="font-size:11px; color:var(--muted);">17,500+ משקיעים</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-col">
+        <div class="col-title">איך זה עובד</div>
+        <ul class="col-list">
+          <li>קנייה משותפת של וילת יוקרה (⅛ עד ½)</li>
+          <li>ניהול מקצועי מלא — תחזוקה, scheduling, resale</li>
+          <li>מחיר כניסה: $150K–$500K לחלק</li>
+          <li>91% מהבתים עם waiting list</li>
+          <li>מאפשר תשלום בקריפטו (BitPay)</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">איך גייסו</div>
+        <ul class="col-list">
+          <li>Reg A+ (SEC-qualified) — פתוח לכלל הציבור</li>
+          <li>Seed → Series A → B → C ($1.5B valuation 2021)</li>
+          <li>מגובים: Fifth Wall, Greycroft, Howard Schultz</li>
+          <li>Reserved Nasdaq ticker "PCSO" — IPO מתוכנן</li>
+          <li>מרחיבים לקריביים ב-2025–2026</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">מספרים מרכזיים</div>
+        <ul class="col-list">
+          <li>$164.5M בעסקאות ב-2024</li>
+          <li>$23.6M Adjusted Gross Profit (+18% YoY)</li>
+          <li>200+ נכסים, 40+ יעדים</li>
+          <li>3 מתוך 4 בעלים קונים שוב</li>
+          <li>Resale values — פי 2 מהשוק הרגיל</li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding:16px 24px; border-top:1px solid var(--border);">
+      <div class="lessons">
+        <div class="lessons-title">💡 מה לוקחים מ-Pacaso ל-Whale Points</div>
+        <div class="lessons-grid">
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Reg A+ = כוח אדיר</strong><span>17,500 משקיעים קטנים > כמה VCs גדולים. לשקול Reg A+ כמנגנון IDO חלופי.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>ניהול מקצועי = מפתח</strong><span>Pacaso מנהלת הכל — זה מה שמשקיעים משלמים עליו. Whale Points חייב אותו הדבר.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Waitlist = Social Proof</strong><span>91% מהבתים עם רשימת המתנה. לבנות Whitelist מוקדם לפני ה-IDO.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Caribbean הוא הצעד הבא שלהם</strong><span>Pacaso מכריז על הרחבה לקריביים — אנחנו כבר שם. להיות מהירים יותר מהם.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROJECT 2: TRUMP MALDIVES ====== -->
+  <div class="proj">
+    <div class="proj-header">
+      <div class="proj-logo" style="background:#fce7f3;">🏨</div>
+      <div class="proj-meta">
+        <div class="proj-name">Trump International Hotel Maldives — Tokenized</div>
+        <div class="proj-tagline">Luxury Resort Tokenization · Dar Global (Saudi) + Trump Org · נובמבר 2025</div>
+        <div class="proj-tags">
+          <span class="tag blue">Luxury Resort</span>
+          <span class="tag gold">Real Estate Tokenization</span>
+          <span class="tag blue">Fractional Ownership</span>
+          <span class="tag red">Early Stage</span>
+        </div>
+      </div>
+      <div class="proj-raise">
+        <span class="proj-raise-val">פרסום</span>
+        <span class="proj-raise-lbl">נובמבר 2025</span>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">הכי דומה לנו</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-col">
+        <div class="col-title">מה הם עושים</div>
+        <ul class="col-list">
+          <li>ריזורט יוקרה במלדיביים</li>
+          <li>הקרקע מסומנת ומפותחת לפני גיוס</li>
+          <li>טוקניזציה — משקיעים קונים חלקי בנייה</li>
+          <li>Token מייצג Digital share בפרויקט</li>
+          <li>שיתוף פעולה: Dar Global + Trump Brand</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">סיבת ההצלחה</div>
+        <ul class="col-list">
+          <li>Brand name = אמון מיידי (Trump/Dar Global)</li>
+          <li>נכס פיזי אמיתי — לא רק Token</li>
+          <li>Tokenization פותח גישה לשוק גלובלי</li>
+          <li>Dubai VARA framework = רגולציה ברורה</li>
+          <li>70% קונים ראשונה בנדל"ן דובאי</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">מספרים</div>
+        <ul class="col-list">
+          <li>Dubai: 2 נכסי יוקרה tokenized — נמכרו בדקות</li>
+          <li>35+ מדינות — קונים בינלאומיים</li>
+          <li>$4T שוק tokenized real estate ב-2035</li>
+          <li>70% משקיעים ראשונה — Token פותח שוק חדש</li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding:16px 24px; border-top:1px solid var(--border);">
+      <div class="lessons">
+        <div class="lessons-title">💡 מה לוקחים מ-Trump Maldives ל-Whale Points</div>
+        <div class="lessons-grid">
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>נכס לפני Token</strong><span>הם הראו קרקע אמיתית לפני שמכרו Token. בדיוק הסיבה שה-LOI קריטי לפני הגיוס.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Token פותח 70% קהל חדש</strong><span>70% מהקונים לא היו קונים בנדל"ן ללא הToken. זה בדיוק קהל הקריפטו שאנחנו רוצים.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Dubai VARA = הוכחת מודל</strong><span>Dubai כבר אישר tokenized luxury real estate. נכניס זאת כ-precedent בפיץ' למשקיעים.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">⚠️</div><div class="lesson-text"><strong>Brand = ביטחון</strong><span>Trump/Dar Global = מיידי אמינות. Whale Points צריך Endorsement מוכר כחלופה.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROJECT 3: T-RIZE ====== -->
+  <div class="proj">
+    <div class="proj-header">
+      <div class="proj-logo" style="background:#ecfdf5;">🏗</div>
+      <div class="proj-meta">
+        <div class="proj-name">T-RIZE Group — Project Champfleury</div>
+        <div class="proj-tagline">$300M Tokenized Residential Development · Canada · 2024</div>
+        <div class="proj-tags">
+          <span class="tag green">$300M Deal</span>
+          <span class="tag blue">960 יחידות</span>
+          <span class="tag gold">Tokenized Development</span>
+          <span class="tag blue">Institutional</span>
+        </div>
+      </div>
+      <div class="proj-raise">
+        <span class="proj-raise-val">$300M</span>
+        <span class="proj-raise-lbl">טוקניזציה 2024</span>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">960 יחידות מגורים</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-col">
+        <div class="col-title">מה הם עושים</div>
+        <ul class="col-list">
+          <li>פיתוח מגורים של 960 יחידות בקנדה</li>
+          <li>טוקניזציה של הפרויקט כולו — $300M</li>
+          <li>משקיעים מוסדיים + קמעונאיים</li>
+          <li>Smart contracts לחלוקת רווחים אוטומטית</li>
+          <li>הוכחה ש-Scale גדול עובד</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">המודל</div>
+        <ul class="col-list">
+          <li>Token = חלק ביחידת מגורים ספציפית</li>
+          <li>Secondary market — ליקווידיטי לטוקן</li>
+          <li>KYC/AML מלא על כל משקיע</li>
+          <li>עורכי דין + רגולטורים מוסדיים מעורבים</li>
+          <li>Multi-jurisdictional legal structure</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">תוצאות</div>
+        <ul class="col-list">
+          <li>הסכם $300M — הגדול בהיסטוריה ב-2024</li>
+          <li>הוכיח לשוק ש-tokenized RE = real business</li>
+          <li>נתן legitimacy לכל הסקטור</li>
+          <li>מודל לחיקוי לפרויקטים קטנים יותר</li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding:16px 24px; border-top:1px solid var(--border);">
+      <div class="lessons">
+        <div class="lessons-title">💡 מה לוקחים מ-T-RIZE ל-Whale Points</div>
+        <div class="lessons-grid">
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>המוסדיים כבר בפנים</strong><span>$300M מוסדי ב-2024 = אפשר להביא institutional investors ל-Whale Points בגל הבא.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Legal structure קריטי</strong><span>הם השקיעו הכבד ב-legal. זה מה שאפשר להם לגייס $300M. אנחנו חייבים אותו הדבר.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>KYC/AML = trust builder</strong><span>לא פחד ממוסדיות — KYC מוסיף אמינות. לתכנן זאת גם ל-Whale Points IDO.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>אנחנו קטנים יותר = יותר זריזים</strong><span>$17M vs $300M — אפשר לזוז מהר יותר, להיות גמישים, לסיים לפניהם.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROJECT 4: LOFTY ====== -->
+  <div class="proj">
+    <div class="proj-header">
+      <div class="proj-logo" style="background:#eff6ff;">🪙</div>
+      <div class="proj-meta">
+        <div class="proj-name">Lofty AI</div>
+        <div class="proj-tagline">Fractional Rental Real Estate Tokenization · YC-backed · Algorand · 2018</div>
+        <div class="proj-tags">
+          <span class="tag blue">YC W21</span>
+          <span class="tag green">Algorand Blockchain</span>
+          <span class="tag gold">$50 מינימום</span>
+          <span class="tag blue">Daily Rental Income</span>
+          <span class="tag green">7,000 משתמשים/חודש</span>
+        </div>
+      </div>
+      <div class="proj-raise">
+        <span class="proj-raise-val">$3–5M</span>
+        <span class="proj-raise-lbl">YC + NVIDIA</span>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">970 נכסים tokenized</div>
+        <div style="font-size:11px; color:var(--muted);">$2M+ rental income למשקיעים</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-col">
+        <div class="col-title">המודל</div>
+        <ul class="col-list">
+          <li>Token = $50 = חלק בנכס להשכרה</li>
+          <li>Rental income אוטומטי יומי</li>
+          <li>Secondary marketplace — אין lock-up</li>
+          <li>Investor voting על החלטות בנכס</li>
+          <li>US + גלובלי — ללא הגבלה על מדינה</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">הצלחות</div>
+        <ul class="col-list">
+          <li>YC + NVIDIA = social proof עצום</li>
+          <li>970+ נכסים, 40 שוקות בארה"ב</li>
+          <li>231 קונים ממוצע לנכס</li>
+          <li>אין lock-up = ליקווידיטי מיידי</li>
+          <li>Daily income = engagement גבוה</li>
+        </ul>
+      </div>
+      <div class="proj-col">
+        <div class="col-title">חולשות — שלנו לנצל</div>
+        <ul class="col-list">
+          <li>רק ארה"ב — לא Caribbean / יוקרה</li>
+          <li>אין קהילה פיזית — רק דיגיטלי</li>
+          <li>אין Token מרכזי = אין upside גדול</li>
+          <li>אין חוויה — רק השקעה פיסיבית</li>
+          <li>אין DAO governance אמיתי</li>
+        </ul>
+      </div>
+    </div>
+    <div style="padding:16px 24px; border-top:1px solid var(--border);">
+      <div class="lessons">
+        <div class="lessons-title">💡 מה לוקחים מ-Lofty ל-Whale Points</div>
+        <div class="lessons-grid">
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>Daily income = retention killer</strong><span>מי שמקבל הכנסה יומית לא עוזב. לבנות אותו הדבר ב-Whale Points — rental distribution אוטומטי.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>אין lock-up = trust builder</strong><span>משקיעים מפחדים להיות "תקועים". ב-Whale Market — ליקווידיטי מלא. זה יתרון תחרותי.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">✅</div><div class="lesson-text"><strong>231 קונים לנכס = community</strong><span>Token fractional יוצר קהילה. Whale Points עושה יותר — קהילה שגם גרה שם.</span></div></div>
+          <div class="lesson"><div class="lesson-icon">🚀</div><div class="lesson-text"><strong>אנחנו Lofty 2.0</strong><span>Lofty = $50 להשקיע. Whale Points = לחיות שם, לנהל, DAO, Token — 10x יותר עשיר.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== COMPARISON TABLE ====== -->
+  <div class="comp">
+    <div class="comp-header">
+      <div class="comp-title">📊 Whale Points vs המתחרים — טבלת השוואה</div>
+      <div class="comp-sub">איפה אנחנו מנצחים, ואיפה צריך לחזק</div>
+    </div>
+    <table class="ct">
+      <thead>
+        <tr>
+          <th style="width:18%">קריטריון</th>
+          <th style="width:14%">Pacaso</th>
+          <th style="width:14%">Trump Maldives</th>
+          <th style="width:14%">T-RIZE</th>
+          <th style="width:14%">Lofty AI</th>
+          <th style="width:14%" class="wp">🐋 Whale Points</th>
+          <th style="width:12%">מסקנה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cat">נכס פיזי אמיתי</td>
+          <td class="good">✅ חזק</td>
+          <td class="good">✅ חזק</td>
+          <td class="good">✅ חזק</td>
+          <td class="good">✅ חזק</td>
+          <td class="wp good">✅ חזק</td>
+          <td>בסיס טוב</td>
+        </tr>
+        <tr>
+          <td class="cat">בלוקצ'יין / Token</td>
+          <td class="med">⚠️ חלקי</td>
+          <td class="good">✅ כן</td>
+          <td class="good">✅ כן</td>
+          <td class="good">✅ חזק</td>
+          <td class="wp good">✅ Solana</td>
+          <td>יתרון שלנו</td>
+        </tr>
+        <tr>
+          <td class="cat">קהילה פיזית / DAO</td>
+          <td class="bad">❌ לא</td>
+          <td class="bad">❌ לא</td>
+          <td class="bad">❌ לא</td>
+          <td class="med">⚠️ חלקי</td>
+          <td class="wp good">✅ ייחודי לנו</td>
+          <td>🏆 אנחנו מנצחים</td>
+        </tr>
+        <tr>
+          <td class="cat">Caribbean / יוקרה</td>
+          <td class="med">⚠️ בתכנון</td>
+          <td class="bad">❌ מלדיביים</td>
+          <td class="bad">❌ קנדה</td>
+          <td class="bad">❌ ארה"ב בלבד</td>
+          <td class="wp good">✅ Phase 1</td>
+          <td>🏆 First mover</td>
+        </tr>
+        <tr>
+          <td class="cat">פרטיות מלאה</td>
+          <td class="bad">❌ KYC גלוי</td>
+          <td class="bad">❌ KYC גלוי</td>
+          <td class="bad">❌ KYC גלוי</td>
+          <td class="bad">❌ KYC</td>
+          <td class="wp good">✅ ארנק בלבד</td>
+          <td>🏆 ייחודי לגמרי</td>
+        </tr>
+        <tr>
+          <td class="cat">Token Upside</td>
+          <td class="bad">❌ אין Token</td>
+          <td class="med">⚠️ בדרך</td>
+          <td class="med">⚠️ מוגבל</td>
+          <td class="bad">❌ אין Token</td>
+          <td class="wp good">✅ $WHALE</td>
+          <td>יתרון שלנו</td>
+        </tr>
+        <tr>
+          <td class="cat">Track Record</td>
+          <td class="good">✅ חזק מאוד</td>
+          <td class="good">✅ Trump Brand</td>
+          <td class="good">✅ $300M</td>
+          <td class="good">✅ YC + NVIDIA</td>
+          <td class="wp bad">⚠️ לבנות</td>
+          <td>⚠️ חולשה שלנו</td>
+        </tr>
+        <tr>
+          <td class="cat">סכום גיוס</td>
+          <td class="good">✅ $300M+</td>
+          <td class="med">⚠️ לא ידוע</td>
+          <td class="good">✅ $300M</td>
+          <td class="med">⚠️ $3–5M</td>
+          <td class="wp med">⚠️ $3M Seed יעד</td>
+          <td>ריאלי לשלב א'</td>
+        </tr>
+        <tr>
+          <td class="cat">אפס מס</td>
+          <td class="bad">❌ מס אמריקאי</td>
+          <td class="bad">❌ מס דובאי</td>
+          <td class="bad">❌ מס קנדי</td>
+          <td class="bad">❌ מס אמריקאי</td>
+          <td class="wp good">✅ בהאמס = 0%</td>
+          <td>🏆 אנחנו מנצחים</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ====== KEY TAKEAWAYS ====== -->
+  <div class="takeaway">
+    <h2>🎯 7 דברים שלמדנו ומיישמים מחר</h2>
+    <p>מה שמשותף לכל 4 הפרויקטים שהצליחו — וצריך לשקף ב-Whale Points</p>
+    <div class="takeaway-grid">
+      <div class="t-item">
+        <div class="t-num">01</div>
+        <div class="t-title">נכס לפני Token — תמיד</div>
+        <div class="t-body">כולם הראו נכס אמיתי לפני שגייסו. LOI על Sapphire Pineapple = הצעד הראשון לפני שמדברים עם משקיע.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">02</div>
+        <div class="t-title">Waitlist לפני IDO</div>
+        <div class="t-body">Pacaso עם 91% waitlist, Starbucks NFT נגמר ב-20 דקות. לבנות Whitelist Campaign מיידית — Discord + Twitter + Telegram.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">03</div>
+        <div class="t-title">Daily/Monthly Income = Retention</div>
+        <div class="t-body">Lofty מחלק שכירות יומית — המשתמשים לא עוזבים. לבנות automatic rental distribution ב-Whale Points מהיום הראשון.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">04</div>
+        <div class="t-title">Legal Opinion = פתיחת דלתות</div>
+        <div class="t-body">T-RIZE גייס $300M רק בגלל legal structure מושלם. Whale Points חייב Legal Opinion על $WHALE לפני כל משקיע.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">05</div>
+        <div class="t-title">Retail investors > VCs</div>
+        <div class="t-body">Pacaso: 17,500 משקיעים קטנים > כמה VCs. Reg A+ / IDO ציבורי = יותר כוח, פחות תלות. לשקול Reg A+ כחלופה ל-IDO.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">06</div>
+        <div class="t-title">Caribbean = Blue Ocean</div>
+        <div class="t-body">Pacaso הולך לשם, Trump Maldives ב-ים ההודי — אף אחד עדיין לא בקריביים עם Web3 + קהילת קריפטו. אנחנו ראשונים.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">07</div>
+        <div class="t-title">Liquidity = מכירה</div>
+        <div class="t-body">כולם מציינים ליקווידיטי כ-key differentiator. Whale Market = NFT שאפשר למכור בכל רגע. זה מה שמסביר למשקיע "איך אני יוצא".</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">🐋 WHALE POINTS GLOBAL LTD  ·  COMPETITIVE INTELLIGENCE  ·  APRIL 2026  ·  INTERNAL USE ONLY</div>
+</body>
+</html>
