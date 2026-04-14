@@ -3,9 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <title>Whale Points — Mindmap עריכה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* ============================================
+     WHALE POINTS GLOBAL LTD — BRAND SYSTEM
+     Colors: navy #080D1A · gold #C9A84C · accent #00D4FF · green #00E5A0
+     Fonts:  Playfair Display (headings) · Space Mono (mono/tags) · Inter (body)
+     ============================================ */
+  :root {
+    --wp-navy:      #080D1A;
+    --wp-navy-2:    #0d1b35;
+    --wp-gold:      #C9A84C;
+    --wp-gold-soft: #e6c46a;
+    --wp-accent:    #00D4FF;
+    --wp-green:     #00E5A0;
+    --wp-ink:       #e8eef8;
+    --wp-ink-dim:   #aab8d0;
+    --wp-border:    #1f3562;
+    --font-head:    'Playfair Display', 'Georgia', serif;
+    --font-mono:    'Space Mono', 'Courier New', monospace;
+    --font-body:    'Inter', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif; background: #0a1428; color: #e8eef8; user-select: none; }
+  html, body {
+    height: 100%; overflow: hidden;
+    font-family: var(--font-body);
+    background: var(--wp-navy); color: var(--wp-ink); user-select: none;
+  }
+
+  /* ---------- Brand logo block ---------- */
+  .wp-brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 12px 4px 10px;
+    border-left: 2px solid var(--wp-gold);
+    direction: ltr;
+  }
+  .wp-brand .whale {
+    font-size: 24px; line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(201,168,76,0.5));
+  }
+  .wp-brand .wp-names { display: flex; flex-direction: column; line-height: 1.05; }
+  .wp-brand .wp-name {
+    font-family: var(--font-head); font-weight: 700;
+    font-size: 15px; letter-spacing: 2px; color: var(--wp-gold);
+    text-transform: uppercase;
+  }
+  .wp-brand .wp-sub {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px;
+    color: var(--wp-ink-dim); text-transform: uppercase; margin-top: 2px;
+  }
 
   #toolbar {
     position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 100;
@@ -14,8 +62,82 @@
     display: flex; align-items: center; gap: 8px; padding: 0 16px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
-  #toolbar .title { font-size: 16px; font-weight: 700; color: #4fc3f7; margin-left: 12px; }
-  #toolbar .title span { color: #ffd54f; }
+  #toolbar .title {
+    font-family: var(--font-head); font-size: 17px; font-weight: 600;
+    color: var(--wp-accent); margin-left: 10px; letter-spacing: 0.5px;
+  }
+  #toolbar .title span { color: var(--wp-gold); font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; margin-right: 6px; }
+  #toolbar .version {
+    background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+    color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 11px;
+    font-weight: 700; margin-left: 10px; border: 1px solid #4fc3f7;
+    box-shadow: 0 2px 8px rgba(79,195,247,0.4);
+  }
+  #toolbar .snap-name {
+    background: rgba(255,213,79,0.15); border: 1px solid #ffd54f; color: #ffd54f;
+    padding: 3px 10px; border-radius: 12px; font-size: 11px;
+    font-weight: 600; margin-left: 6px; max-width: 180px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  #toolbar .save-time {
+    background: rgba(102,187,106,0.15); border: 1px solid #66bb6a; color: #a5d6a7;
+    padding: 3px 10px; border-radius: 12px; font-size: 11px;
+    font-weight: 600; margin-left: 6px; font-family: 'Courier New', monospace;
+  }
+  #toolbar .folder {
+    background: rgba(79,195,247,0.10); border: 1px solid #2d4a7a; color: #aab8d0;
+    padding: 3px 10px; border-radius: 12px; font-size: 10px;
+    font-family: 'Courier New', monospace; margin-left: 6px;
+    direction: ltr; max-width: 260px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  #toolbar .autosave {
+    background: rgba(102,187,106,0.20); border: 1px solid #66bb6a; color: #a5d6a7;
+    padding: 3px 10px; border-radius: 12px; font-size: 11px;
+    font-weight: 600; margin-left: 6px;
+    transition: all 0.3s;
+  }
+  #toolbar .autosave.flash {
+    background: #66bb6a; color: #0a1428;
+    box-shadow: 0 0 12px #66bb6a;
+  }
+  #backup-panel {
+    position: fixed; top: 110px; left: 16px; z-index: 50;
+    background: rgba(13,27,53,0.96); border: 1px solid #66bb6a; border-radius: 10px;
+    padding: 12px 14px; font-size: 11px; color: #e8eef8; backdrop-filter: blur(8px);
+    max-width: 260px; line-height: 1.6;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    display: none;
+  }
+  #backup-panel.open { display: block; }
+  #backup-panel h4 { color: #66bb6a; margin-bottom: 6px; font-size: 12px; }
+  #backup-panel label { display: flex; align-items: center; gap: 6px; margin: 6px 0; cursor: pointer; }
+  #backup-panel button {
+    background: #388e3c; color: #fff; border: none; border-radius: 5px;
+    padding: 6px 10px; cursor: pointer; margin-top: 6px; width: 100%; font-weight: 600;
+  }
+  #backup-panel button:hover { background: #2e7d32; }
+  #snap-modal {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center;
+  }
+  #snap-modal.open { display: flex; }
+  #snap-modal .box {
+    background: #0d1b35; border: 1px solid #2d4a7a; border-radius: 12px;
+    padding: 20px; width: 420px; max-height: 70vh; overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  }
+  #snap-modal h3 { color: #4fc3f7; margin-bottom: 14px; font-size: 16px; }
+  #snap-modal .snap-item {
+    background: #1a2b4f; border: 1px solid #2d4a7a; border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 8px; cursor: pointer; display: flex; gap: 8px; align-items: center;
+  }
+  #snap-modal .snap-item:hover { border-color: #4fc3f7; background: #2d4a7a; }
+  #snap-modal .snap-item .name { flex: 1; font-weight: 600; color: #fff; }
+  #snap-modal .snap-item .meta { font-size: 11px; color: #aab8d0; }
+  #snap-modal .snap-item .del { background: #5c1a1a; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
+  #snap-modal .snap-item .del:hover { background: #a03030; }
+  #snap-modal .close-btn { background: #2d4a7a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-top: 6px; width: 100%; }
   #toolbar button {
     background: #1a2b4f; color: #e8eef8; border: 1px solid #2d4a7a;
     padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;
@@ -47,9 +169,12 @@
     background-size: 40px 40px;
   }
 
-  #svg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-  #svg-layer path { fill: none; stroke: #4fc3f7; stroke-width: 2; opacity: 0.45; }
-  #svg-layer path.category { stroke: #ffd54f; stroke-width: 2.5; opacity: 0.6; }
+  #svg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  #svg-layer path.edge { fill: none; stroke: #4fc3f7; stroke-width: 2; opacity: 0.45; pointer-events: stroke; cursor: pointer; }
+  #svg-layer path.edge:hover { stroke: #ff5252; stroke-width: 4; opacity: 1; }
+  #svg-layer path.edge.category { stroke: #ffd54f; stroke-width: 2.5; opacity: 0.6; }
+  #svg-layer path.edge.category:hover { stroke: #ff5252; stroke-width: 4.5; opacity: 1; }
+  #svg-layer path.edge-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
 
   .node {
     position: absolute;
@@ -70,6 +195,19 @@
   .node .subtitle { font-size: 11px; color: #aab8d0; line-height: 1.3; margin-bottom: 2px; }
   .node .subtitle-he { font-size: 10px; color: #7fb3d8; line-height: 1.3; margin-bottom: 4px; direction: rtl; font-style: italic; }
   .node .status { font-size: 10px; padding: 2px 7px; border-radius: 10px; display: inline-block; font-weight: 600; }
+  .node .prio {
+    position: absolute; top: -10px; right: -10px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #ff1744 0%, #b71c1c 100%);
+    color: #fff; font-weight: 900; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #0a1428; box-shadow: 0 2px 8px rgba(255,23,68,0.6);
+    z-index: 5;
+  }
+  .node .prio.p-high   { background: linear-gradient(135deg, #ff1744 0%, #b71c1c 100%); }
+  .node .prio.p-mid    { background: linear-gradient(135deg, #ff9800 0%, #e65100 100%); box-shadow: 0 2px 8px rgba(255,152,0,0.6); }
+  .node .prio.p-low    { background: linear-gradient(135deg, #ffd54f 0%, #f9a825 100%); color:#000; box-shadow: 0 2px 8px rgba(255,213,79,0.6); }
+  .node .prio.p-last   { background: linear-gradient(135deg, #66bb6a 0%, #2e7d32 100%); box-shadow: 0 2px 8px rgba(102,187,106,0.6); }
   .node .files { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 3px; }
   .node .file-chip {
     font-size: 10px; padding: 2px 6px; border-radius: 8px;
@@ -133,18 +271,41 @@
   #legend div { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
   #legend .dot { width: 10px; height: 10px; border-radius: 50%; }
 
+  #help-btn {
+    position: fixed; top: 70px; right: 16px; z-index: 51;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid #2d4a7a;
+    background: rgba(13,27,53,0.9); color: #4fc3f7; cursor: pointer;
+    font-size: 18px; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  #help-btn:hover { background: #0288d1; color: #fff; }
   #help {
-    position: fixed; bottom: 16px; left: 16px; z-index: 50;
-    background: rgba(13,27,53,0.9); border: 1px solid #2d4a7a; border-radius: 10px;
-    padding: 10px 14px; font-size: 11px; color: #aab8d0; backdrop-filter: blur(8px); line-height: 1.6;
+    position: fixed; top: 110px; right: 16px; z-index: 50;
+    background: rgba(13,27,53,0.96); border: 1px solid #2d4a7a; border-radius: 10px;
+    padding: 12px 16px; font-size: 11px; color: #aab8d0; backdrop-filter: blur(8px); line-height: 1.7;
+    max-width: 280px; display: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
   }
   #help b { color: #ffd54f; }
+  #help.open { display: block; }
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <div class="title">🐋 Whale Points <span>MASTER BOARD</span></div>
+  <div class="wp-brand" title="Whale Points Global Ltd">
+    <div class="whale">🐋</div>
+    <div class="wp-names">
+      <div class="wp-name">Whale Points</div>
+      <div class="wp-sub">Global Ltd</div>
+    </div>
+  </div>
+  <div class="title">Master Board <span>MINDMAP</span></div>
+  <div class="version" id="version-label" title="מספר גרסה — עולה עם כל שינוי">v1</div>
+  <div class="snap-name" id="snap-name-label" title="שם הגרסה השמורה הנוכחית">ללא שם</div>
+  <div class="save-time" id="save-time-label" title="שעת השמירה האחרונה">—</div>
+  <div class="folder" id="folder-label" title="תיקייה שהקובץ נשמר בה">📁 C:\whale-points-complete\</div>
+  <div class="autosave" id="autosave-label" title="שמירה אוטומטית רצה על כל שינוי. לחץ לפתיחת אפשרויות גיבוי">✓ Auto-saved</div>
   <div class="sep"></div>
   <button id="btn-add" class="primary">➕ הוסף צומת</button>
   <button id="btn-connect">🔗 חבר</button>
@@ -206,6 +367,14 @@
     <option value="root">שורש</option>
     <option value="category">קטגוריה</option>
   </select>
+  <label>עדיפות (מספר 1-32, נמוך = דחוף יותר)</label>
+  <input type="number" id="inp-priority" min="0" max="99">
+  <label>🎨 רקע מותאם אישית</label>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <input type="color" id="inp-bg" style="width:44px;height:30px;padding:0;cursor:pointer;">
+    <input type="text" id="inp-bg-text" placeholder="#1a2b4f או gradient" style="flex:1;direction:ltr;font-size:11px;">
+    <button type="button" id="inp-bg-clear" style="background:#5c1a1a;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:11px;">איפוס</button>
+  </div>
   <label>קבצים מצורפים (שורה לכל קובץ: תווית | נתיב)</label>
   <textarea id="inp-files" rows="3" style="font-size:11px;direction:ltr;text-align:left"></textarea>
   <label>צבע קטגוריה (אם רלוונטי)</label>
@@ -219,10 +388,51 @@
     <option value="cat-docs">חום — מסמכים</option>
   </select>
   <button class="action" id="inspector-apply">עדכן</button>
+  <button class="action" id="inspector-duplicate" style="background:#388e3c;margin-top:6px;">🧬 שכפל צומת</button>
   <button class="delete" id="inspector-delete">🗑 מחק צומת</button>
+  <label style="margin-top:10px;">קישורים יוצאים/נכנסים</label>
+  <div id="inspector-edges" style="max-height:140px;overflow-y:auto;background:#0a1428;border:1px solid #2d4a7a;border-radius:5px;padding:4px;font-size:11px;"></div>
+</div>
+
+<div id="backup-panel">
+  <h4>🛡 הגנת נתונים</h4>
+  <div style="color:#a5d6a7;margin-bottom:8px;">
+    ✓ <b>שמירה אוטומטית</b> — בדפדפן על כל שינוי<br>
+    ✓ <b>Snapshot עם שם</b> — לחיצה על 💾 שמור<br>
+    ✓ <b>גיבוי לקובץ</b> — JSON להורדה ידנית
+  </div>
+  <label>
+    <input type="checkbox" id="auto-backup-chk">
+    גיבוי JSON אוטומטי כל
+    <select id="auto-backup-interval" style="background:#0a1428;color:#fff;border:1px solid #2d4a7a;padding:2px 4px;border-radius:3px;">
+      <option value="5">5 דקות</option>
+      <option value="10" selected>10 דקות</option>
+      <option value="30">30 דקות</option>
+      <option value="60">שעה</option>
+    </select>
+  </label>
+  <button id="backup-now-btn">📥 גיבוי עכשיו (הורדה)</button>
+  <div style="color:#8aa0c2;margin-top:8px;font-size:10px;">
+    הקבצים ירדו לתיקיית ההורדות בדפדפן. העתק אותם מדי פעם ל:<br>
+    <code style="color:#4fc3f7;">C:\whale-points-complete\backups\</code>
+  </div>
+</div>
+
+<div id="snap-modal">
+  <div class="box">
+    <h3 id="snap-modal-title">💾 גרסאות שמורות</h3>
+    <div id="snap-list"></div>
+    <button class="close-btn" id="snap-modal-close">סגור</button>
+  </div>
 </div>
 
 <div id="legend">
+  <div style="font-weight:700;color:#ffd54f;margin-bottom:4px;">עדיפות משימות:</div>
+  <div><span class="dot" style="background:#ff1744"></span>🔴 חוסמים (1–9)</div>
+  <div><span class="dot" style="background:#ff9800"></span>🟠 קריטיים (10–18)</div>
+  <div><span class="dot" style="background:#ffd54f"></span>🟡 חיוניים (19–25)</div>
+  <div><span class="dot" style="background:#66bb6a"></span>🟢 להמשך (26–32)</div>
+  <div style="margin-top:6px;font-weight:700;color:#ffd54f;">קטגוריות:</div>
   <div><span class="dot" style="background:#9575cd"></span>Legal & Corporate</div>
   <div><span class="dot" style="background:#81c784"></span>Real Estate</div>
   <div><span class="dot" style="background:#ffb74d"></span>Token & Blockchain</div>
@@ -231,10 +441,18 @@
   <div><span class="dot" style="background:#a1887f"></span>Documents</div>
 </div>
 
+<button id="help-btn" title="עזרה ומקשים">?</button>
 <div id="help">
-  <b>גרור צומת</b> — הזזה · <b>דאבל קליק</b> — עריכה · <b>קליק</b> — בחירה<br>
-  <b>גרור רקע</b> — פאן · <b>גלגלת</b> — זום · <b>Delete</b> — מחיקה<br>
-  <b>🔗 חבר</b> — בחר צומת א' ואז ב' ליצירת קו
+  <b>גרור צומת</b> — הזזה<br>
+  <b>דאבל קליק</b> — עריכה מהירה<br>
+  <b>קליק יחיד</b> — בחירה + עריכה מלאה<br>
+  <b>גרור רקע</b> — פאן (הזזת תצוגה)<br>
+  <b>גלגלת</b> — זום פנימה/החוצה<br>
+  <b>Delete</b> — מחיקת צומת נבחר<br>
+  <b>🔗 חבר</b> — בחר א' ואז ב' ליצירת קו<br>
+  <b>קליק על קו</b> — מחיקת קישור<br>
+  <b>🧬 שכפל</b> — מייצר עותק של הצומת<br>
+  <b>🎨 רקע</b> — שינוי צבע רקע בפאנל
 </div>
 
 <script>
@@ -242,7 +460,8 @@
    Whale Points Mindmap — Editable / Draggable
    ============================================================ */
 
-const STORAGE_KEY = 'whale-points-mindmap-v3';
+const STORAGE_KEY = 'whale-points-mindmap-v5';
+const SNAPSHOTS_KEY = 'whale-points-mindmap-snapshots-v1';
 
 // ---------- Initial data ----------
 function defaultData() {
@@ -260,9 +479,9 @@ function defaultData() {
       { id: 'cat-docs',   type: 'category', cat: 'cat-docs',       x: 1400, y: 1800, icon: '📁', title: 'Documents',          titleHe: 'מסמכים',          subtitle: '3 פריטים',  status: '', statusText: '' },
 
       // Legal
-      { id: 'n-wpg',    type: 'leaf', x: 1400, y: 800,  icon: '🏢', title: 'Whale Points Global Ltd',  titleHe: 'וויל פוינטס גלובל בע"מ',    subtitle: 'Dubai DIFC',             subtitleHe: 'מרכז פיננסי דובאי',          status: 'todo',    statusText: 'לא התחיל' },
-      { id: 'n-wpb',    type: 'leaf', x: 1700, y: 650,  icon: '🏝', title: 'Whale Points Bahamas Ltd', titleHe: 'וויל פוינטס בהאמס בע"מ',   subtitle: 'DARE Act 2024',         subtitleHe: 'חוק DARE 2024',              status: 'todo',    statusText: 'לא התחיל' },
-      { id: 'n-legop',  type: 'leaf', x: 2100, y: 600,  icon: '📜', title: 'Legal Opinion $WHALE',     titleHe: 'חוות דעת משפטית $WHALE',   subtitle: 'Utility vs Security',   subtitleHe: 'תועלת מול נייר ערך',         status: 'urgent',  statusText: '🔴 דחוף',
+      { id: 'n-wpg',    type: 'leaf', x: 1400, y: 800,  priority: 4, icon: '🏢', title: 'Whale Points Global Ltd',  titleHe: 'וויל פוינטס גלובל בע"מ',    subtitle: 'Dubai VARA/DIFC',        subtitleHe: 'דובאי — התאגדות בפועל',       status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-wpb',    type: 'leaf', x: 1700, y: 650,  priority: 4, icon: '🏝', title: 'Whale Points Bahamas Ltd', titleHe: 'וויל פוינטס בהאמס בע"מ',   subtitle: 'DARE Act 2024',         subtitleHe: 'חוק DARE 2024',              status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-legop',  type: 'leaf', x: 2100, y: 600,  priority: 2, icon: '📜', title: 'Legal Opinion $WHALE',     titleHe: 'חוות דעת משפטית $WHALE',   subtitle: 'Howey + Reves Test',    subtitleHe: 'מבחן Howey + Reves',         status: 'urgent',  statusText: '🔴 דחוף',
         files: [
           { label: 'Whitepaper', path: 'whale-points-whitepaper.html' }
         ] },
@@ -270,14 +489,14 @@ function defaultData() {
       { id: 'n-bia',    type: 'leaf', x: 2800, y: 800,  icon: '🔑', title: 'BIA Permit',               titleHe: 'אישור BIA',                 subtitle: 'Bahamas — Mandatory',   subtitleHe: 'בהאמס — חובה',              status: 'urgent',  statusText: '🔴 דחוף' },
 
       // Real Estate
-      { id: 'n-loi',    type: 'leaf', x: 3200, y: 650,  icon: '📋', title: 'Letter of Intent (LOI)',   titleHe: 'מכתב כוונות על הקרקע',      subtitle: 'Sapphire Pineapple',    subtitleHe: 'ספיר פיינאפל',               status: 'urgent',  statusText: '🔴 דחוף ביותר',
+      { id: 'n-loi',    type: 'leaf', x: 3200, y: 650,  priority: 1, icon: '📋', title: 'Letter of Intent (LOI)',   titleHe: 'מכתב כוונות על הקרקע',      subtitle: 'Sapphire Pineapple',    subtitleHe: 'ספיר פיינאפל',               status: 'urgent',  statusText: '🔴 דחוף ביותר',
         files: [
-          { label: 'Real Estate Research', path: 'whale-points-realestate-research.html' },
+          { label: 'Real Estate Research', path: 'jpg/whale-points-realestate-research.html' },
           { label: 'Deal Analysis', path: 'whale-points-deal-analysis-template.html' }
         ] },
       { id: 'n-dd',     type: 'leaf', x: 3600, y: 600,  icon: '🔍', title: 'Due Diligence',            titleHe: 'בדיקת נאותות',              subtitle: 'Title + Zoning',        subtitleHe: 'בעלות + ייעוד קרקע',         status: 'todo',    statusText: 'לאחר LOI',
         files: [
-          { label: 'Real Estate Research', path: 'whale-points-realestate-research.html' }
+          { label: 'Real Estate Research', path: 'jpg/whale-points-realestate-research.html' }
         ] },
       { id: 'n-arch',   type: 'leaf', x: 4000, y: 650,  icon: '📐', title: 'Architecture Plans',       titleHe: 'תוכניות אדריכלות',          subtitle: '31 Plots',              subtitleHe: '31 מגרשים',                  status: 'partial', statusText: '⚠ חלקי' },
       { id: 'n-build',  type: 'leaf', x: 4300, y: 800,  icon: '🏗', title: 'Construction Method',      titleHe: 'שיטת בנייה',                subtitle: 'Prefab + Foundations',  subtitleHe: 'טרומי + יסודות',             status: 'todo',    statusText: 'לא התחיל' },
@@ -294,32 +513,37 @@ function defaultData() {
       { id: 'n-nft3',   type: 'leaf', x: 4900, y: 2250, icon: '🗓', title: 'NFT Access',               titleHe: 'NFT גישה',                   subtitle: 'Time-limited Access',   subtitleHe: 'גישה זמנית',                 status: 'todo',    statusText: 'לא התחיל' },
       { id: 'n-market', type: 'leaf', x: 4700, y: 1350, icon: '🏦', title: 'Whale Market',             titleHe: 'שוק ה-Whale',                subtitle: 'Asset Exchange',        subtitleHe: 'בורסת נכסים',                status: 'todo',    statusText: 'לא התחיל' },
       { id: 'n-stake',  type: 'leaf', x: 5000, y: 2450, icon: '🔒', title: 'Staking Engine',           titleHe: 'מנוע סטייקינג',              subtitle: '6%–28% APY',            subtitleHe: 'תשואה שנתית 6%–28%',         status: 'todo',    statusText: 'לא התחיל' },
-      { id: 'n-audit',  type: 'leaf', x: 4700, y: 2550, icon: '🛡', title: 'Security Audit',           titleHe: 'ביקורת אבטחה',              subtitle: 'CertiK / OtterSec',     subtitleHe: 'סרטיק / אוטרסק',             status: 'urgent',  statusText: '🔴 לפני IDO' },
+      { id: 'n-audit',  type: 'leaf', x: 4700, y: 2550, priority: 5, icon: '🛡', title: 'Security Audit',           titleHe: 'ביקורת אבטחה',              subtitle: 'CertiK / OtterSec / ToB', subtitleHe: 'סרטיק / אוטרסק / ToB',      status: 'urgent',  statusText: '🔴 לפני IDO' },
 
       // Fundraising
-      { id: 'n-term',   type: 'leaf', x: 4000, y: 2800, icon: '📄', title: 'Term Sheet',               titleHe: 'מסמך תנאי מסגרת',           subtitle: 'Seed Round',            subtitleHe: 'סבב סיד',                    status: 'urgent',  statusText: '🔴 דחוף',
+      { id: 'n-term',   type: 'leaf', x: 4000, y: 2800, priority: 3, icon: '📄', title: 'SAFT / Term Sheet',        titleHe: 'SAFT + מסמך תנאים',          subtitle: 'Simple Agreement Future Tokens', subtitleHe: 'הסכם לטוקנים עתידיים', status: 'urgent',  statusText: '🔴 דחוף',
         files: [
-          { label: 'Investor Q&A', path: 'whale-points-investor-qa (1).html' }
+          { label: 'Investor Q&A', path: 'jpg/whale-points-investor-qa (1).html' },
+          { label: 'Investor Q&A (Workspace)', path: 'whale-points-investor-qa.html' }
         ] },
-      { id: 'n-cap',    type: 'leaf', x: 3600, y: 2850, icon: '📊', title: 'Cap Table',                titleHe: 'טבלת אחזקות',               subtitle: 'Equity Distribution',   subtitleHe: 'חלוקת אחזקות',               status: 'partial', statusText: '⚠ חלקי' },
-      { id: 'n-escrow', type: 'leaf', x: 3200, y: 2800, icon: '🔐', title: 'Escrow + Multi-sig',       titleHe: 'נאמנות + רב-חתימה',         subtitle: 'Investor Protection',   subtitleHe: 'הגנת משקיעים',               status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-cap',    type: 'leaf', x: 3600, y: 2850, priority: 14, icon: '📊', title: 'Cap Table (Carta/Pulley)', titleHe: 'טבלת אחזקות מקצועית',       subtitle: 'Equity + Token Tracking', subtitleHe: 'מעקב הון + טוקנים',          status: 'partial', statusText: '⚠ חלקי' },
+      { id: 'n-escrow', type: 'leaf', x: 3200, y: 2800, priority: 6, icon: '🔐', title: 'Squads Multi-sig + Escrow', titleHe: 'Squads רב-חתימה + נאמנות',  subtitle: 'On-chain Treasury',     subtitleHe: 'ארנק קהילתי מוגן',           status: 'todo',    statusText: 'לא התחיל' },
       { id: 'n-deck',   type: 'leaf', x: 3100, y: 2650, icon: '📈', title: 'Seed Investor Deck',       titleHe: 'מצגת משקיעי סיד',           subtitle: 'Pitch Deck',            subtitleHe: 'מצגת השקעה',                 status: 'done',    statusText: '✅ מוכן',
         files: [
-          { label: 'Pitch EN (PPTX)', path: 'whale-points-pitch-deck-final (2).pptx' },
-          { label: 'Pitch HE (PPTX)', path: 'whale-points-pitch-deck-hebrew (1).pptx' }
+          { label: 'Pitch EN (PDF)',  path: 'whale-points-pitch-deck-final.pdf' },
+          { label: 'Pitch EN (PPTX)', path: 'whale-points-pitch-deck-final.pptx' },
+          { label: 'Pitch HE (PDF)',  path: 'whale-points-pitch-deck-hebrew.pdf' },
+          { label: 'Pitch HE (PPTX)', path: 'whale-points-pitch-deck-hebrew.pptx' },
+          { label: 'Pitch v4 (PDF)',  path: 'whale-points-pitch-deck-v4.pdf' }
         ] },
       { id: 'n-ido',    type: 'leaf', x: 4200, y: 2650, icon: '🚀', title: 'IDO Strategy',             titleHe: 'אסטרטגיית IDO',              subtitle: '$22.5M · Solana',       subtitleHe: '22.5M$ · סולאנה',             status: 'partial', statusText: '⚠ חלקי',
         files: [
-          { label: 'Economic Plan', path: 'whale-points-economic-plan.html' }
+          { label: 'Economic Plan',   path: 'whale-points-economic-plan.html' },
+          { label: 'Economic Plan (jpg)', path: 'jpg/whale-points-economic-plan.html' }
         ] },
 
       // Operations
-      { id: 'n-app',    type: 'leaf', x: 2800, y: 2850, icon: '📱', title: 'Web3 App',                 titleHe: 'אפליקציית Web3',             subtitle: 'React Native',          subtitleHe: 'ריאקט נייטיב',               status: 'todo',    statusText: 'לא התחיל' },
-      { id: 'n-comm',   type: 'leaf', x: 2400, y: 2900, icon: '🌐', title: 'Community',                titleHe: 'קהילה',                      subtitle: 'Discord · X · Telegram', subtitleHe: 'דיסקורד · X · טלגרם',       status: 'todo', statusText: 'לא התחיל' },
+      { id: 'n-app',    type: 'leaf', x: 2800, y: 2850, priority: 23, icon: '📱', title: 'MVP Web3 App',             titleHe: 'אפליקציית Web3 (MVP)',       subtitle: 'Wallet + Stake + Vote', subtitleHe: 'ארנק + סטייקינג + הצבעה',   status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-comm',   type: 'leaf', x: 2400, y: 2900, priority: 20, icon: '🌐', title: 'Community Launch',         titleHe: 'השקת קהילה',                 subtitle: 'Discord · X · Telegram', subtitleHe: 'דיסקורד · X · טלגרם',       status: 'todo', statusText: 'לא התחיל' },
       { id: 'n-x',      type: 'leaf', x: 2000, y: 2850, icon: '🐦', title: 'X Strategy',               titleHe: 'אסטרטגיית X (טוויטר)',      subtitle: 'Claude Code Automation', subtitleHe: 'אוטומציית Claude Code',     status: 'planned', statusText: '📋 בתכנון' },
       { id: 'n-ai',     type: 'leaf', x: 1600, y: 2700, icon: '🤖', title: 'AI Personal Agent',        titleHe: 'סוכן AI אישי',               subtitle: '6 Functions',           subtitleHe: '6 פונקציות',                 status: 'planned', statusText: '📋 לפתח' },
       { id: 'n-score',  type: 'leaf', x: 1500, y: 2500, icon: '⭐', title: 'Whale Score',              titleHe: 'ציון Whale',                 subtitle: '4 Tiers · 5 Dimensions', subtitleHe: '4 דרגות · 5 מימדים',        status: 'planned', statusText: '📋 לפתח' },
-      { id: 'n-dao',    type: 'leaf', x: 1400, y: 2300, icon: '🗳', title: 'DAO Governance',           titleHe: 'ממשל DAO',                   subtitle: '5 Vote Types',          subtitleHe: '5 סוגי הצבעה',              status: 'partial', statusText: '⚠ חלקי' },
+      { id: 'n-dao',    type: 'leaf', x: 1400, y: 2300, priority: 24, icon: '🗳', title: 'On-chain Governance (Realms)', titleHe: 'ממשל DAO (Realms)',      subtitle: '5 Vote Types',          subtitleHe: '5 סוגי הצבעה',              status: 'partial', statusText: '⚠ חלקי' },
       { id: 'n-comp',   type: 'leaf', x: 1500, y: 2100, icon: '♾',  title: 'Compound Growth',          titleHe: 'צמיחה מצטברת',               subtitle: 'Compound Interest',     subtitleHe: 'ריבית דריבית',               status: 'planned', statusText: '📋 מכניקה' },
       { id: 'n-5pct',   type: 'leaf', x: 1700, y: 2600, icon: '🏘', title: '5% Rule',                  titleHe: 'כלל ה-5%',                   subtitle: 'Yield-Bearing Rentals', subtitleHe: 'שכירות מניבה',               status: 'planned', statusText: '📋 מדיניות' },
 
@@ -329,19 +553,84 @@ function defaultData() {
           { label: 'Business Plan',       path: 'whale-points-business-plan.html' },
           { label: 'Business Plan v2',    path: 'whale-points-business-plan-v2.html' },
           { label: 'Business Plan (EN)',  path: 'whale-points-business-plan-en.html' },
-          { label: 'Project Breakdown', path: 'whale-points-project-breakdown.html' },
+          { label: 'Project Breakdown',   path: 'whale-points-project-breakdown.html' },
+          { label: 'Project Breakdown (jpg)', path: 'jpg/whale-points-project-breakdown.html' },
           { label: 'Ecosystem',           path: 'whale-points-ecosystem.html' },
           { label: 'Whitepaper',          path: 'whale-points-whitepaper.html' }
         ] },
       { id: 'n-sp',     type: 'leaf', x: 900,  y: 1900, icon: '🏝', title: 'Sapphire Pineapple',       titleHe: 'ספיר פיינאפל',              subtitle: 'Phase 1 Property',      subtitleHe: 'נכס שלב 1',                  status: 'todo',    statusText: 'לאחר LOI',
         files: [
           { label: 'Sapphire Economic Plan', path: 'sapphire-pineapple-economic-plan.html' },
+          { label: 'Sapphire (jpg)',         path: 'jpg/sapphire-pineapple-economic-plan.html' },
           { label: 'Deal Analysis',          path: 'whale-points-deal-analysis-template.html' }
         ] },
       { id: 'n-ci',     type: 'leaf', x: 1000, y: 2100, icon: '🔭', title: 'Competitive Intel',        titleHe: 'מודיעין תחרותי',            subtitle: '4 Projects Reviewed',   subtitleHe: '4 פרויקטים נבחנו',           status: 'done',    statusText: '✅ נבחן',
         files: [
-          { label: 'Competitive Intel', path: 'whale-points-competitive-intelligence (1).html' }
+          { label: 'Competitive Intel',  path: 'whale-points-competitive-intelligence.html' },
+          { label: 'Comp. Intel (jpg)',  path: 'jpg/whale-points-competitive-intelligence (1).html' }
         ] },
+
+      /* ============ NEW — Crypto Whale / IDO Fundraiser Perspective ============ */
+
+      // Legal & Corporate additions
+      { id: 'n-kyc',     type: 'leaf', x: 2300, y: 450,  priority: 8,  icon: '🛂', title: 'KYC/AML Vendor',           titleHe: 'ספק KYC/AML',                subtitle: 'Chainalysis / TRM',     subtitleHe: 'זיהוי משתמשים + סנקציות',    status: 'urgent',  statusText: '🔴 לפני גיוס' },
+      { id: 'n-tos',     type: 'leaf', x: 2700, y: 450,  priority: 26, icon: '📃', title: 'ToS + Privacy + Risk',     titleHe: 'תנאי שימוש + פרטיות + סיכון', subtitle: 'Legal documents',    subtitleHe: 'מסמכים משפטיים לאתר',         status: 'todo',    statusText: 'לפני השקה' },
+      { id: 'n-tax',     type: 'leaf', x: 3050, y: 400,  priority: 27, icon: '💼', title: 'Tax Structure Opinion',    titleHe: 'חוות דעת מיסוי',             subtitle: 'PwC/Deloitte Crypto',   subtitleHe: 'מייסדים + משקיעים',           status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-dno',     type: 'leaf', x: 1100, y: 900,  priority: 31, icon: '🛡', title: 'D&O + Key Person Ins.',    titleHe: 'ביטוח דירקטורים + אדם-מפתח', subtitle: 'Founder Protection',   subtitleHe: 'הגנה משפטית על מייסדים',      status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-crisis',  type: 'leaf', x: 1100, y: 1100, priority: 32, icon: '🚨', title: 'Crisis Comms Plan',        titleHe: 'תוכנית תקשורת משבר',         subtitle: 'Hack / Reg. Action',    subtitleHe: 'האקר / פעולה רגולטורית',     status: 'todo',    statusText: 'לא התחיל' },
+
+      // Real Estate additions
+      { id: 'n-bcounsel',type: 'leaf', x: 4100, y: 450,  priority: 15, icon: '⚖️', title: 'Bahamas Local Counsel',    titleHe: 'עו״ד מקומי בבהאמס',          subtitle: 'Closing + Permits',     subtitleHe: 'סגירת עסקה + היתרים',         status: 'urgent',  statusText: '🔴 לפני LOI' },
+      { id: 'n-contract',type: 'leaf', x: 4600, y: 550,  priority: 16, icon: '🏗', title: 'Contractor Bids (3×)',     titleHe: 'הצעות קבלן (3 לפחות)',      subtitle: 'Prefab Experience',     subtitleHe: 'ניסיון בבנייה טרומית',        status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-eia',     type: 'leaf', x: 4800, y: 800,  priority: 17, icon: '🌊', title: 'Environmental Impact',     titleHe: 'בדיקת השפעה סביבתית',       subtitle: 'Required — Beachfront', subtitleHe: 'חובה לחוף ים',                status: 'todo',    statusText: 'לא התחיל' },
+
+      // Token & Blockchain additions
+      { id: 'n-vest',    type: 'leaf', x: 5300, y: 1400, priority: 7,  icon: '⏳', title: 'Vesting Contracts',        titleHe: 'חוזי Vesting',               subtitle: 'Streamflow / Bonfida', subtitleHe: 'Cliff אכיף על בלוקצ\'יין',    status: 'urgent',  statusText: '🔴 לפני סיד' },
+      { id: 'n-tokmodel',type: 'leaf', x: 5500, y: 1700, priority: 9,  icon: '📉', title: 'Tokenomics Simulation',    titleHe: 'מודל טוקנומיקס (שמולטור)',   subtitle: 'Emissions + Sinks Excel', subtitleHe: 'גרפים + תרחישים',          status: 'urgent',  statusText: '🔴 לוויתנים' },
+      { id: 'n-liq',     type: 'leaf', x: 5400, y: 2000, priority: 12, icon: '💧', title: 'Liquidity Plan',           titleHe: 'תוכנית נזילות',              subtitle: 'Raydium/Orca LP Lock',  subtitleHe: 'נעילת LP + עומק',             status: 'todo',    statusText: 'לפני TGE' },
+      { id: 'n-bounty',  type: 'leaf', x: 5100, y: 2750, priority: 30, icon: '🐛', title: 'Bug Bounty (Immunefi)',    titleHe: 'Bug Bounty (Immunefi)',      subtitle: '$50K–$250K Pool',       subtitleHe: 'קרן $50K–$250K',              status: 'todo',    statusText: 'לא התחיל' },
+
+      // Fundraising additions
+      { id: 'n-launch',  type: 'leaf', x: 4500, y: 3100, priority: 10, icon: '🎯', title: 'Launchpad Partner',        titleHe: 'שותף Launchpad',             subtitle: 'Raydium / Solanium / Seedify', subtitleHe: 'רייידיום / סולניום / סידיפי', status: 'urgent', statusText: '🔴 קריטי ל-IDO' },
+      { id: 'n-mm',      type: 'leaf', x: 4100, y: 3150, priority: 11, icon: '📈', title: 'Market Maker Agreement',   titleHe: 'הסכם עם Market Maker',       subtitle: 'GSR / Wintermute / DWF', subtitleHe: 'GSR / Wintermute / DWF',      status: 'todo',    statusText: 'לפני ליסטינג' },
+      { id: 'n-data',    type: 'leaf', x: 3700, y: 3200, priority: 13, icon: '📊', title: 'Virtual Data Room',        titleHe: 'חדר נתונים וירטואלי',        subtitle: 'DocSend / Notion gated',subtitleHe: 'גישה עם הרשאות + מעקב',       status: 'urgent',  statusText: '🔴 לוויתנים' },
+      { id: 'n-advisor', type: 'leaf', x: 3300, y: 3200, priority: 18, icon: '🌟', title: 'Advisory Board',           titleHe: 'מועצת יועצים',               subtitle: '3–5 Crypto Names',      subtitleHe: 'שמות חזקים בקריפטו',          status: 'urgent',  statusText: '🔴 לאמינות' },
+      { id: 'n-cex',     type: 'leaf', x: 3000, y: 3100, priority: 28, icon: '🏪', title: 'CEX Listing Talks',        titleHe: 'שיחות ליסטינג CEX',          subtitle: 'Gate / MEXC / KuCoin',  subtitleHe: 'גייט / מקסק / קוקוין',         status: 'todo',    statusText: 'אחרי TGE' },
+      { id: 'n-treas',   type: 'leaf', x: 2700, y: 3000, priority: 29, icon: '🏦', title: 'Treasury Mgmt Policy',     titleHe: 'מדיניות ניהול אוצר',         subtitle: 'Stablecoin % + Risk',   subtitleHe: 'אחוז סטייבל + ניהול סיכון',   status: 'todo',    statusText: 'לא התחיל' },
+
+      // Operations / Marketing additions
+      { id: 'n-kol',     type: 'leaf', x: 1800, y: 3050, priority: 19, icon: '🎤', title: 'KOL Outreach + Contracts', titleHe: 'יצירת קשר KOLs + חוזים',    subtitle: 'Crypto Twitter / YT',   subtitleHe: 'לוויתני קריפטו + יוטיוברים',   status: 'urgent',  statusText: '🔴 90 יום לפני' },
+      { id: 'n-pr',      type: 'leaf', x: 1400, y: 2950, priority: 21, icon: '📣', title: 'PR / Narrative',           titleHe: 'PR + נרטיב',                 subtitle: 'CoinDesk / Block / Decrypt', subtitleHe: 'קוין-דסק / בלוק / דיקריפט', status: 'todo', statusText: 'לא התחיל' },
+      { id: 'n-web',     type: 'leaf', x: 1050, y: 2700, priority: 22, icon: '🖥', title: 'Website v2 + Wallet',      titleHe: 'אתר v2 + חיבור ארנק',        subtitle: 'Wallet Connect + Live Data', subtitleHe: 'חיבור ארנק + מידע חי',    status: 'todo',    statusText: 'לא התחיל' },
+      { id: 'n-daoconst',type: 'leaf', x: 1100, y: 2500, priority: 25, icon: '📜', title: 'DAO Constitution',        titleHe: 'חוקת DAO',                   subtitle: 'Rules + Quorum + Types', subtitleHe: 'כללים + קוורום + סוגים',     status: 'todo',    statusText: 'לא התחיל' },
+
+      // ===== Brand & Design System =====
+      { id: 'cat-brand', type: 'category', cat: 'cat-brand', x: 800, y: 1400, icon: '🎨',
+        title: 'Brand & Design', titleHe: 'מותג ועיצוב', subtitle: '4 פריטים', status: '', statusText: '',
+        bgColor: '#2a1f0a' },
+      { id: 'n-brand-logo', type: 'leaf', x: 400, y: 1150, icon: '🐋',
+        title: 'Whale Points Logo', titleHe: 'לוגו וויל פוינטס',
+        subtitle: '🐋 + WHALE POINTS + GLOBAL LTD', subtitleHe: 'לוגו לכל פינה עליונה במסמך',
+        status: 'done', statusText: '✓ מוכן', bgColor: '#1a1408',
+        files: [ { label: 'Brand Boilerplate', path: 'whale-points-brand.html' } ] },
+      { id: 'n-brand-colors', type: 'leaf', x: 400, y: 1350, icon: '🎨',
+        title: 'Brand Colors',     titleHe: 'צבעי המותג',
+        subtitle: 'Navy #080D1A · Gold #C9A84C · Accent #00D4FF · Green #00E5A0',
+        subtitleHe: 'נייבי · זהב · ציאן · ירוק',
+        status: 'done', statusText: '✓ מוכן', bgColor: '#1a1408',
+        files: [ { label: 'Brand Boilerplate', path: 'whale-points-brand.html' } ] },
+      { id: 'n-brand-fonts', type: 'leaf', x: 400, y: 1550, icon: '🔤',
+        title: 'Typography',       titleHe: 'טיפוגרפיה',
+        subtitle: 'Playfair Display (headings) · Space Mono (tags) · Inter (body)',
+        subtitleHe: 'פלייפייר כותרות · ספייס מונו תגיות · אינטר גוף',
+        status: 'done', statusText: '✓ מוכן', bgColor: '#1a1408',
+        files: [ { label: 'Brand Boilerplate', path: 'whale-points-brand.html' } ] },
+      { id: 'n-brand-tpl', type: 'leaf', x: 600, y: 1700, icon: '📄',
+        title: 'Deal Analysis Template', titleHe: 'תבנית ניתוח עסקה',
+        subtitle: 'Property + 3 Engines + Bear/Base/Bull + Risk',
+        subtitleHe: 'נכס + 3 מנועי הכנסה + תרחישים + סיכונים',
+        status: 'done', statusText: '✓ מוכן', bgColor: '#1a1408',
+        files: [ { label: 'Deal Analysis', path: 'whale-points-deal-analysis-template.html' } ] },
     ],
     edges: [
       // Root → categories
@@ -376,6 +665,40 @@ function defaultData() {
       // Docs
       { from: 'cat-docs', to: 'n-doc' },{ from: 'cat-docs', to: 'n-sp' },
       { from: 'cat-docs', to: 'n-ci' },
+      // Brand & Design
+      { from: 'root',      to: 'cat-brand',    category: true },
+      { from: 'cat-brand', to: 'n-brand-logo' },
+      { from: 'cat-brand', to: 'n-brand-colors' },
+      { from: 'cat-brand', to: 'n-brand-fonts' },
+      { from: 'cat-brand', to: 'n-brand-tpl' },
+
+      // NEW — Legal
+      { from: 'cat-legal', to: 'n-kyc' },
+      { from: 'cat-legal', to: 'n-tos' },
+      { from: 'cat-legal', to: 'n-tax' },
+      { from: 'cat-legal', to: 'n-dno' },
+      { from: 'cat-legal', to: 'n-crisis' },
+      // NEW — Real Estate
+      { from: 'cat-re', to: 'n-bcounsel' },
+      { from: 'cat-re', to: 'n-contract' },
+      { from: 'cat-re', to: 'n-eia' },
+      // NEW — Token
+      { from: 'cat-token', to: 'n-vest' },
+      { from: 'cat-token', to: 'n-tokmodel' },
+      { from: 'cat-token', to: 'n-liq' },
+      { from: 'cat-token', to: 'n-bounty' },
+      // NEW — Fundraising
+      { from: 'cat-fund', to: 'n-launch' },
+      { from: 'cat-fund', to: 'n-mm' },
+      { from: 'cat-fund', to: 'n-data' },
+      { from: 'cat-fund', to: 'n-advisor' },
+      { from: 'cat-fund', to: 'n-cex' },
+      { from: 'cat-fund', to: 'n-treas' },
+      // NEW — Ops
+      { from: 'cat-ops', to: 'n-kol' },
+      { from: 'cat-ops', to: 'n-pr' },
+      { from: 'cat-ops', to: 'n-web' },
+      { from: 'cat-ops', to: 'n-daoconst' },
     ]
   };
 }
@@ -418,7 +741,16 @@ function render() {
     el.className = cls;
     el.style.left = n.x + 'px';
     el.style.top = n.y + 'px';
+    if (n.bgColor) {
+      el.style.background = n.bgColor;
+      el.style.borderColor = '#ffd54f';
+    } else {
+      el.style.background = '';
+      el.style.borderColor = '';
+    }
+    const prioClass = !n.priority ? '' : (n.priority <= 9 ? 'p-high' : n.priority <= 18 ? 'p-mid' : n.priority <= 25 ? 'p-low' : 'p-last');
     el.innerHTML = `
+      ${n.priority ? `<div class="prio ${prioClass}">${n.priority}</div>` : ''}
       ${n.icon ? `<span class="icon">${escapeHtml(n.icon)}</span>` : ''}
       <div class="title">${escapeHtml(n.title || '')}</div>
       ${n.titleHe ? `<div class="title-he">${escapeHtml(n.titleHe)}</div>` : ''}
@@ -441,16 +773,34 @@ function renderEdges() {
   svg.setAttribute('height', 4000);
   svg.innerHTML = '';
   const byId = Object.fromEntries(state.nodes.map(n => [n.id, n]));
-  state.edges.forEach(e => {
+  state.edges.forEach((e, idx) => {
     const a = byId[e.from]; const b = byId[e.to];
     if (!a || !b) return;
     const ax = a.x + nodeW(a)/2, ay = a.y + nodeH(a)/2;
     const bx = b.x + nodeW(b)/2, by = b.y + nodeH(b)/2;
     const midX = (ax+bx)/2, midY = (ay+by)/2;
+    const d = `M ${ax} ${ay} Q ${midX} ${ay} ${midX} ${midY} T ${bx} ${by}`;
+    const handler = (ev) => {
+      ev.stopPropagation();
+      const ed = state.edges[idx]; if (!ed) return;
+      const aName = (byId[ed.from]?.title || ed.from);
+      const bName = (byId[ed.to]?.title || ed.to);
+      if (confirm(`למחוק את הקישור?\n${aName}  →  ${bName}`)) {
+        state.edges.splice(idx, 1);
+        saveState(); render();
+      }
+    };
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', `M ${ax} ${ay} Q ${midX} ${ay} ${midX} ${midY} T ${bx} ${by}`);
-    if (e.category) path.setAttribute('class','category');
+    path.setAttribute('d', d);
+    path.setAttribute('class', e.category ? 'edge category' : 'edge');
+    path.addEventListener('click', handler);
+    // invisible wider hit-area for easier clicking
+    const hit = document.createElementNS('http://www.w3.org/2000/svg','path');
+    hit.setAttribute('d', d);
+    hit.setAttribute('class','edge-hit');
+    hit.addEventListener('click', handler);
     svg.appendChild(path);
+    svg.appendChild(hit);
   });
 }
 
@@ -545,11 +895,12 @@ function getNode(id){ return state.nodes.find(n => n.id === id); }
 // ---------- Pan & Zoom ----------
 let panning = false, panStartX, panStartY, panOrigX, panOrigY;
 wrap.addEventListener('mousedown', (e) => {
-  if (e.target !== wrap && e.target !== canvas && e.target.tagName !== 'svg' && e.target.tagName !== 'path') return;
+  // Start panning only on the background — NOT on SVG paths (they need to be clickable for edge deletion)
+  if (e.target !== wrap && e.target !== canvas) return;
   panning = true; wrap.classList.add('panning');
   panStartX = e.clientX; panStartY = e.clientY;
   panOrigX = panX; panOrigY = panY;
-  selectedId = null; closeInspector(); render();
+  if (selectedId) { selectedId = null; closeInspector(); render(); }
 });
 window.addEventListener('mousemove', (e) => {
   if (!panning) return;
@@ -589,6 +940,10 @@ function openInspector(id) {
   document.getElementById('inp-type').value = n.type || 'leaf';
   document.getElementById('inp-cat').value = n.cat || '';
   document.getElementById('inp-files').value = (n.files || []).map(f => `${f.label} | ${f.path}`).join('\n');
+  document.getElementById('inp-priority').value = n.priority || '';
+  document.getElementById('inp-bg-text').value = n.bgColor || '';
+  document.getElementById('inp-bg').value = (n.bgColor && /^#[0-9a-f]{6}$/i.test(n.bgColor)) ? n.bgColor : '#1a2b4f';
+  renderInspectorEdges();
 }
 function closeInspector(){ inspector.style.display = 'none'; }
 
@@ -604,6 +959,9 @@ document.getElementById('inspector-apply').onclick = () => {
   n.statusText  = document.getElementById('inp-status-text').value;
   n.type        = document.getElementById('inp-type').value;
   n.cat         = document.getElementById('inp-cat').value;
+  const p = parseInt(document.getElementById('inp-priority').value, 10);
+  n.priority = isFinite(p) && p > 0 ? p : null;
+  n.bgColor = document.getElementById('inp-bg-text').value.trim() || null;
   n.files = document.getElementById('inp-files').value
     .split('\n').map(s => s.trim()).filter(Boolean)
     .map(line => { const [label, ...rest] = line.split('|'); return { label: (label||'').trim(), path: rest.join('|').trim() }; })
@@ -617,6 +975,50 @@ document.getElementById('inspector-delete').onclick = () => {
   state.edges = state.edges.filter(e => e.from !== selectedId && e.to !== selectedId);
   selectedId = null; closeInspector(); saveState(); render();
 };
+
+document.getElementById('inspector-duplicate').onclick = () => {
+  const src = getNode(selectedId); if (!src) return;
+  // Apply any pending edits in inspector before duplicating
+  document.getElementById('inspector-apply').click();
+  const fresh = getNode(selectedId) || src;
+  const copy = JSON.parse(JSON.stringify(fresh));
+  copy.id = 'n-' + Date.now();
+  copy.x = (fresh.x || 0) + 40;
+  copy.y = (fresh.y || 0) + 40;
+  copy.title = (fresh.title || '') + ' (עותק)';
+  state.nodes.push(copy);
+  selectedId = copy.id;
+  saveState(); render(); openInspector(selectedId);
+  flashToolbar('🧬 צומת שוכפל');
+};
+
+function renderInspectorEdges() {
+  const box = document.getElementById('inspector-edges');
+  if (!box) return;
+  if (!selectedId) { box.innerHTML = ''; return; }
+  const byId = Object.fromEntries(state.nodes.map(n => [n.id, n]));
+  const related = state.edges
+    .map((e, i) => ({ e, i }))
+    .filter(x => x.e.from === selectedId || x.e.to === selectedId);
+  if (!related.length) { box.innerHTML = '<div style="color:#8aa0c2;padding:6px;">אין קישורים</div>'; return; }
+  box.innerHTML = related.map(({e, i}) => {
+    const other = e.from === selectedId ? e.to : e.from;
+    const dir = e.from === selectedId ? '←' : '→';
+    const otherName = (byId[other]?.title || other);
+    return `<div style="display:flex;align-items:center;gap:6px;padding:4px 2px;border-bottom:1px solid #1a2b4f;">
+      <span style="flex:1;">${dir} ${escapeHtml(otherName)}</span>
+      <button data-idx="${i}" class="edge-del-btn" style="background:#5c1a1a;color:#fff;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:11px;">🗑</button>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.edge-del-btn').forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      const i = parseInt(btn.dataset.idx, 10);
+      state.edges.splice(i, 1);
+      saveState(); render(); renderInspectorEdges();
+    };
+  });
+}
 
 // ---------- Toolbar ----------
 document.getElementById('btn-add').onclick = () => {
@@ -663,8 +1065,32 @@ document.getElementById('btn-fit').onclick = () => {
 document.getElementById('btn-zoom-in').onclick = () => { scale = Math.min(2.5, scale*1.15); applyTransform(); };
 document.getElementById('btn-zoom-out').onclick = () => { scale = Math.max(0.2, scale/1.15); applyTransform(); };
 
-document.getElementById('btn-save').onclick  = () => { saveState(true); flashToolbar('💾 נשמר מקומית'); };
-document.getElementById('btn-load').onclick  = () => { const s = loadState(); if (s) { state = s; render(); flashToolbar('📂 נטען מקומית'); } };
+document.getElementById('btn-save').onclick  = () => {
+  const defaultName = state.snapName || 'גרסה ' + new Date().toLocaleDateString('he-IL');
+  const name = prompt('תן שם לגרסה הזו:', defaultName);
+  if (name === null) return; // user cancelled
+  const trimmed = (name || '').trim() || 'ללא שם';
+  state.snapName = trimmed;
+  // Save a named snapshot (copy of current state)
+  const snaps = loadSnapshots();
+  snaps.push({
+    id: 'snap-' + Date.now(),
+    name: trimmed,
+    date: new Date().toISOString(),
+    version: state.version || 1,
+    state: JSON.parse(JSON.stringify(state))
+  });
+  // keep last 50
+  while (snaps.length > 50) snaps.shift();
+  localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(snaps));
+  state.savedAt = new Date().toISOString();
+  saveState(true);
+  updateSnapNameLabel();
+  updateSaveTimeLabel();
+  flashToolbar('💾 נשמר: ' + trimmed);
+};
+
+document.getElementById('btn-load').onclick  = () => openSnapshotsModal();
 document.getElementById('btn-reset').onclick = () => {
   if (!confirm('לאפס הכל לגרסה ברירת מחדל?')) return;
   state = defaultData(); selectedId=null; closeInspector(); saveState(); render();
@@ -709,6 +1135,77 @@ function loadState() {
   try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : null; }
   catch(e) { return null; }
 }
+function loadSnapshots() {
+  try { const s = localStorage.getItem(SNAPSHOTS_KEY); return s ? JSON.parse(s) : []; }
+  catch(e) { return []; }
+}
+function updateSnapNameLabel() {
+  const el = document.getElementById('snap-name-label');
+  if (el) el.textContent = state.snapName || 'ללא שם';
+}
+function updateSaveTimeLabel() {
+  const el = document.getElementById('save-time-label');
+  if (!el) return;
+  if (!state.savedAt) { el.textContent = '—'; return; }
+  const d = new Date(state.savedAt);
+  const pad = n => String(n).padStart(2,'0');
+  el.textContent = '🕒 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) +
+                   ' · ' + pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear();
+}
+function openSnapshotsModal() {
+  const modal = document.getElementById('snap-modal');
+  const list = document.getElementById('snap-list');
+  const snaps = loadSnapshots().slice().reverse(); // newest first
+  if (!snaps.length) {
+    list.innerHTML = '<div style="color:#8aa0c2;text-align:center;padding:16px;">אין עדיין גרסאות שמורות. שמור בפעם הראשונה דרך 💾 שמור.</div>';
+  } else {
+    list.innerHTML = snaps.map(snap => {
+      const d = new Date(snap.date);
+      const dateStr = d.toLocaleDateString('he-IL') + ' · ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+      const nodesCount = (snap.state.nodes || []).length;
+      return `<div class="snap-item" data-id="${snap.id}">
+        <div style="flex:1;">
+          <div class="name">${escapeHtml(snap.name)}</div>
+          <div class="meta">${dateStr} · v${snap.version || '?'} · ${nodesCount} צמתים</div>
+        </div>
+        <button class="del" data-del="${snap.id}">🗑</button>
+      </div>`;
+    }).join('');
+    list.querySelectorAll('.snap-item').forEach(item => {
+      item.onclick = (e) => {
+        if (e.target.classList.contains('del')) return;
+        const id = item.dataset.id;
+        const s = loadSnapshots().find(x => x.id === id);
+        if (!s) return;
+        if (!confirm(`לטעון את הגרסה "${s.name}"?\n\nהמצב הנוכחי יוחלף (אם רצית, שמור קודם עם שם אחר).`)) return;
+        state = JSON.parse(JSON.stringify(s.state));
+        saveState();
+        updateSnapNameLabel();
+        selectedId = null; closeInspector();
+        render();
+        modal.classList.remove('open');
+        flashToolbar('📂 נטען: ' + s.name);
+      };
+    });
+    list.querySelectorAll('.del').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.del;
+        const snap = loadSnapshots().find(x => x.id === id);
+        if (!snap) return;
+        if (!confirm(`למחוק את הגרסה "${snap.name}"?`)) return;
+        const updated = loadSnapshots().filter(x => x.id !== id);
+        localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(updated));
+        openSnapshotsModal();
+      };
+    });
+  }
+  modal.classList.add('open');
+}
+document.getElementById('snap-modal-close').onclick = () => document.getElementById('snap-modal').classList.remove('open');
+document.getElementById('snap-modal').onclick = (e) => {
+  if (e.target.id === 'snap-modal') e.target.classList.remove('open');
+};
 
 // ---------- Keyboard ----------
 window.addEventListener('keydown', (e) => {
@@ -720,7 +1217,145 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { selectedId = null; closeInspector(); connectMode=false; connectFrom=null; document.getElementById('btn-connect').classList.remove('primary'); document.getElementById('btn-connect').textContent='🔗 חבר'; render(); }
 });
 
+// ---------- Color picker & Help toggle ----------
+document.getElementById('inp-bg').addEventListener('input', (e) => {
+  document.getElementById('inp-bg-text').value = e.target.value;
+});
+document.getElementById('inp-bg-text').addEventListener('input', (e) => {
+  const v = e.target.value.trim();
+  if (/^#[0-9a-f]{6}$/i.test(v)) document.getElementById('inp-bg').value = v;
+});
+document.getElementById('inp-bg-clear').onclick = () => {
+  document.getElementById('inp-bg-text').value = '';
+  document.getElementById('inp-bg').value = '#1a2b4f';
+};
+
+const helpBtn = document.getElementById('help-btn');
+const helpBox = document.getElementById('help');
+helpBtn.onclick = () => helpBox.classList.toggle('open');
+document.addEventListener('click', (e) => {
+  if (!helpBox.contains(e.target) && e.target !== helpBtn) helpBox.classList.remove('open');
+});
+
+// ---------- Version counter ----------
+function updateVersionLabel() {
+  document.getElementById('version-label').textContent = 'v' + (state.version || 1);
+}
+
+// Wrap saveState to bump version and update label
+const _saveState = saveState;
+saveState = function(explicit) {
+  state.version = (state.version || 0) + 1;
+  updateVersionLabel();
+  const r = _saveState(explicit);
+  const el = document.getElementById('autosave-label');
+  if (el) {
+    const d = new Date(), pad = n => String(n).padStart(2,'0');
+    el.textContent = '✓ נשמר ' + pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 400);
+  }
+  return r;
+};
+
+// ---------- Data Protection / Backup ----------
+function downloadBackup() {
+  try {
+    const payload = { state, snapshots: loadSnapshots(), exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date(), pad = n => String(n).padStart(2,'0');
+    a.download = 'whale-points-backup-' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate())
+                 + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+    a.href = url; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 100);
+    flashToolbar('📥 גיבוי הורד');
+  } catch(e) { alert('שגיאה בגיבוי: ' + e.message); }
+}
+
+let _backupTimer = null;
+function setupAutoBackup() {
+  clearInterval(_backupTimer);
+  const chk = document.getElementById('auto-backup-chk');
+  const sel = document.getElementById('auto-backup-interval');
+  if (chk && chk.checked) {
+    const min = parseInt(sel.value, 10) || 10;
+    _backupTimer = setInterval(downloadBackup, min * 60 * 1000);
+  }
+  try {
+    localStorage.setItem('wp-backup-prefs', JSON.stringify({
+      enabled: chk ? chk.checked : false,
+      interval: sel ? sel.value : '10'
+    }));
+  } catch(e){}
+}
+
+(function wireBackup(){
+  const autosaveLbl = document.getElementById('autosave-label');
+  const panel = document.getElementById('backup-panel');
+  const btnNow = document.getElementById('backup-now-btn');
+  const chk = document.getElementById('auto-backup-chk');
+  const sel = document.getElementById('auto-backup-interval');
+  if (autosaveLbl && panel) {
+    autosaveLbl.style.cursor = 'pointer';
+    autosaveLbl.onclick = () => panel.classList.toggle('open');
+  }
+  if (btnNow) btnNow.onclick = downloadBackup;
+  if (chk) chk.onchange = setupAutoBackup;
+  if (sel) sel.onchange = setupAutoBackup;
+  try {
+    const p = JSON.parse(localStorage.getItem('wp-backup-prefs') || '{}');
+    if (chk && p.enabled) chk.checked = true;
+    if (sel && p.interval) sel.value = p.interval;
+  } catch(e){}
+  setupAutoBackup();
+})();
+
+// Ctrl+S → manual backup download
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    downloadBackup();
+  }
+});
+
+// Warn before leaving if there were recent changes
+window.addEventListener('beforeunload', (e) => {
+  // localStorage already saved — this is just a belt-and-suspenders reminder
+  // only warn if user hasn't downloaded a backup this session
+  if (!window._downloadedBackup) {
+    // no-op — autosave is reliable; skip nagging
+  }
+});
+
+// ---------- Migrations: inject Brand & Design if missing ----------
+(function migrateBrand(){
+  if (!state || !state.nodes) return;
+  if (state.nodes.find(n => n.id === 'cat-brand')) return;
+  const def = defaultData();
+  const brandIds = ['cat-brand','n-brand-logo','n-brand-colors','n-brand-fonts','n-brand-tpl'];
+  brandIds.forEach(id => {
+    const n = def.nodes.find(x => x.id === id);
+    if (n && !state.nodes.find(x => x.id === id)) state.nodes.push(JSON.parse(JSON.stringify(n)));
+  });
+  def.edges.filter(e => brandIds.includes(e.from) || brandIds.includes(e.to))
+    .forEach(e => {
+      if (!state.edges.find(x => x.from === e.from && x.to === e.to)) state.edges.push({...e});
+    });
+  saveState();
+})();
+
 // ---------- Init ----------
+updateVersionLabel();
+updateSnapNameLabel();
+updateSaveTimeLabel();
+// Live clock for current time when nothing saved yet
+setInterval(() => { if (!state.savedAt) {
+  const d = new Date(), pad = n => String(n).padStart(2,'0');
+  const el = document.getElementById('save-time-label');
+  if (el) el.textContent = '⏱ ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}}, 1000);
 render();
 document.getElementById('btn-center').click();
 </script>
